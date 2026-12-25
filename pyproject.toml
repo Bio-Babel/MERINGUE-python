@@ -1,0 +1,74 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=3.0", "cmake>=3.25"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "meringue-python"
+version = "1.0"
+description = "Python port of the R MERINGUE package (tracks MERINGUE 1.0, JEFworks-Lab/MERINGUE@c0d28fe) — characterizing spatial gene expression heterogeneity in spatially resolved transcriptomics data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-only"
+license-files = ["LICENSE", "third_party/armadillo/LICENSE.txt", "third_party/armadillo/NOTICE.txt", "meringue/_compat/_ann_vendor/COPYRIGHT"]
+authors = [
+    { name = "Xuanzhi Chen" },
+]
+keywords = [
+    "meringue",
+    "spatial-transcriptomics",
+    "spatial-autocorrelation",
+    "morans-i",
+    "spatial-cross-correlation",
+    "lisa",
+    "single-cell",
+    "R-port",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: C++",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "python-igraph>=1.0",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+plot3d = ["plotly>=5.19"]
+tutorials = ["scikit-learn>=1.4", "umap-learn>=0.5", "plotly>=5.19", "jupyterlab>=4", "nbconvert>=7", "ipykernel>=6"]
+app = ["shiny>=1.0"]
+dev = ["pytest", "pytest-cov", "ruff", "build", "twine", "shiny>=1.0", "plotly>=5.19"]
+docs = ["mkdocs", "mkdocstrings[python]", "mkdocs-material", "mkdocs-jupyter"]
+
+[project.urls]
+Homepage            = "https://github.com/Bio-Babel/MERINGUE-python"
+Repository          = "https://github.com/Bio-Babel/MERINGUE-python"
+Issues              = "https://github.com/Bio-Babel/MERINGUE-python/issues"
+Documentation       = "https://github.com/Bio-Babel/MERINGUE-python#readme"
+"Upstream (R package)" = "https://github.com/JEFworks-Lab/MERINGUE"
+
+[tool.scikit-build]
+cmake.source-dir = "meringue/_native"
+cmake.version = ">=3.25"
+wheel.packages = ["meringue"]
+wheel.exclude = ["meringue/_native/**"]
+sdist.include = ["meringue/_native/**", "meringue/_compat/_ann_vendor/**", "meringue/resources/**", "third_party/**", "LICENSE"]
+sdist.exclude = ["tutorials/", "docs/", "tests/", "site/", "mkdocs.yml", ".github/", "validation/", "*.egg-info/", "build/", "dist/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --import-mode=importlib"

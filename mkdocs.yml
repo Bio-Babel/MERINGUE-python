@@ -1,0 +1,30 @@
+site_name: MERINGUE-python
+site_description: Python port of the R MERINGUE package for spatial gene expression heterogeneity analysis
+use_directory_urls: false
+theme:
+  name: material
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [.]
+          options:
+            docstring_style: numpy
+            separate_signature: true
+            show_signature_annotations: true
+            signature_crossrefs: true
+  - mkdocs-jupyter:
+      include_source: true
+
+nav:
+  - Home: index.md
+  - API Reference: api.md
+  - Tutorials:
+      - mOB analysis: tutorials/mOB_analysis.ipynb
+      - BCL analysis: tutorials/BCL_analysis.ipynb
+      - drosophila 3D analysis: tutorials/drosophila_3D_analysis.ipynb
+      - mouse coronal analysis: tutorials/mouseCoronal.ipynb
+      - Spatial cross-correlation simulations: tutorials/simulation.ipynb
+      - Spatially informed transcriptional clustering: tutorials/spatial_clustering.ipynb
