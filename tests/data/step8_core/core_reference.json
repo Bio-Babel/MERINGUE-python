@@ -1,0 +1,1522 @@
+{
+  "regular": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 2, 4, 8, 3, 9, 5, 7],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "y": {
+        "value": {
+          "value": [2, 8, 3, 1, 9, 4, 6, 5],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [0, 0.3, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0.6, 0, 0, 0, 0, 0.4, 0.5, 0, 0.7, 0.8, 0, 0, 0, 0, 0, 0, 0, 0.9, 1, 0, 0, 0, 0, 0, 0.9, 0, 1.1, 1.2, 0, 0, 0, 0, 1, 1.1, 0, 1.3, 1.4, 0, 0, 0, 0, 1.2, 1.3, 0, 1.5, 0, 0, 0, 0, 0, 1.4, 1.5, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "na", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      },
+      "pos": {
+        "value": {
+          "value": [0, 0.142857142857143, 0.285714285714286, 0.428571428571429, 0.571428571428571, 0.714285714285714, 0.857142857142857, 1, 0, 0.415571854993052, 0.755975365146732, 0.959638582966685, 0.989723048859821, 0.84078710579525, 0.539770182400644, 0.141120008059867],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 2],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "x",
+          "y"
+        ],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2, 0.841470984807897, 2, 8, 0.909297426825682, 4, 3, -0.756802495307928, 8, 1, 0.989358246623382, 3, 9, 0.141120008059867, 9, 4, 0.412118485241757, 5, 6, -0.958924274663138, 7, 5, 0.656986598718789],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [3, 8],
+        "rows": [
+          "x",
+          "y",
+          "g"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [0, -0.142857142857143, 0, 0],
+          "kind": ["na", "finite", "na", "na"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "moran_less": {
+        "value": {
+          "value": [0, -0.142857142857143, 0, 0],
+          "kind": ["na", "finite", "na", "na"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "moran_two": {
+        "error": "missing value where TRUE/FALSE needed"
+      },
+      "moran_dep": {
+        "value": {
+          "value": [0, -0.142857142857143, 0, 0],
+          "kind": ["na", "finite", "na", "na"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [0.912041249620868, 0, -0, 0.0132696390658175, -0.43312101910828, 0.490445859872612, 0.0267515923566879, 0.593674500329453],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          },
+          "expected": {
+            "value": [-0.142857142857143, 0, -0, -0.142857142857143, -0.142857142857143, -0.142857142857143, -0.142857142857143, -0.142857142857143],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0.622848399988097, 0, 0, 0.363886014609606, 0.358923352396131, 0.356198606347176, 0.458749917906606, 0.614927086953911],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          },
+          "p.value": {
+            "value": [0.0451641959825556, 0, 0, 0.333941931792087, 0.790658188639108, 0.0377061049408935, 0.355795795142879, 0.115506316072674],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "data_frame"
+      },
+      "signed": {
+        "value": {
+          "value": [-0.912041249620868, 0, 0, 0.0132696390658175, 0.43312101910828, 0.490445859872612, 0.0267515923566879, 0.593674500329453],
+          "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "scc": {
+        "value": {
+          "value": 0,
+          "kind": "na"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "scc_matrix": {
+        "value": {
+          "value": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "kind": ["na", "na", "na", "na", "na", "na", "na", "na", "na"]
+        },
+        "dim": [3, 3],
+        "rows": [
+          "x",
+          "y",
+          "g"
+        ],
+        "cols": [
+          "x",
+          "y",
+          "g"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "error": "missing value where TRUE/FALSE needed"
+      },
+      "icc": {
+        "value": {
+          "value": 0,
+          "kind": "na"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "moran_perm": {
+        "value": {
+          "value": [0, 0, 0, 0, 20],
+          "kind": ["na", "nan", "na", "na", "finite"]
+        },
+        "names": ["observed", "expected", "sd", "p.value", "N"],
+        "type": "vector"
+      },
+      "scc_test": {
+        "value": {
+          "value": 0,
+          "kind": "na"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "filter": {
+        "value": [],
+        "type": "character"
+      },
+      "filter_details": {
+        "columns": {
+          "observed": {
+            "value": [],
+            "kind": []
+          },
+          "expected": {
+            "value": [],
+            "kind": []
+          },
+          "sd": {
+            "value": [],
+            "kind": []
+          },
+          "p.value": {
+            "value": [],
+            "kind": []
+          },
+          "p.adj": {
+            "value": [],
+            "kind": []
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": [],
+        "type": "data_frame"
+      }
+    }
+  },
+  "neighbors": {
+    "inputs": {
+      "pos": {
+        "value": {
+          "value": [0, 0.142857142857143, 0.285714285714286, 0.285714285714286, 0.571428571428571, 0.714285714285714, 0.857142857142857, 1, 0, 0.415571854993052, 0.755975365146732, 0.755975365146732, 0.989723048859821, 0.84078710579525, 0.539770182400644, 0.141120008059867],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 2],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "x",
+          "y"
+        ],
+        "type": "matrix"
+      },
+      "x": {
+        "value": {
+          "value": [1, 2, 4, 8, 3, 9, 5, 7],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2, 0.841470984807897, 2, 8, 0.909297426825682, 4, 3, -0.756802495307928, 8, 1, 0.989358246623382, 3, 9, 0.141120008059867, 9, 4, 0.412118485241757, 5, 6, -0.958924274663138, 7, 5, 0.656986598718789],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [3, 8],
+        "rows": [
+          "x",
+          "y",
+          "g"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "neighbors": {
+        "value": {
+          "value": [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      },
+      "filtered": {
+        "value": {
+          "value": [0, 0.439440701264314, 0, 0, 0, 0, 0, 0, 0.439440701264314, 0, 0.369164885911774, 0, 0, 0, 0, 0, 0, 0.369164885911774, 0, 1.41421356237451e-06, 0, 0, 0, 0, 0, 0, 1.41421356237451e-06, 0, 0.369147116717062, 0.436881533113095, 0, 0, 0, 0, 0, 0.369147116717062, 0, 0.206373637855806, 0, 0, 0, 0, 0, 0.436881533113095, 0.206373637855806, 0, 0.333195665390864, 0, 0, 0, 0, 0, 0, 0.333195665390864, 0, 0.423473877313864, 0, 0, 0, 0, 0, 0, 0.423473877313864, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [-0.0874026893135174, -0.379129129129129, -0.165369812105122],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "expected": {
+            "value": [-0.142857142857143, -0.142857142857143, -0.142857142857143],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0.225146261632009, 0.220638153441856, 0.216121837581014],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "p.value": {
+            "value": [0.40272340751326, 0.857883210207449, 0.541481416215113],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "p.adj": {
+            "value": [0.812222124322669, 0.857883210207449, 0.812222124322669],
+            "kind": ["finite", "finite", "finite"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["x", "y", "g"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "neighbors3d": {
+    "inputs": {
+      "pos": {
+        "value": {
+          "value": [0, 0.142857142857143, 0.285714285714286, 0.428571428571429, 0.571428571428571, 0.714285714285714, 0.857142857142857, 1, 0, 0.415571854993052, 0.755975365146732, 0.959638582966685, 0.989723048859821, 0.84078710579525, 0.539770182400644, 0.141120008059867, 1, 0.909560351674167, 0.654600066675268, 0.281236182028012, -0.142997505417471, -0.541365904660098, -0.841812419836614, -0.989992496600445],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 3],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "x",
+          "y",
+          "z"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "neighbors": {
+        "value": {
+          "value": [0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      }
+    }
+  },
+  "missing": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 0, 4, 8, 3, 9, 5, 7],
+          "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "y": {
+        "value": {
+          "value": [2, 8, 3, 1, 9, 4, 6, 5],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [0, 0.3, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0.6, 0, 0, 0, 0, 0.4, 0.5, 0, 0.7, 0.8, 0, 0, 0, 0, 0, 0, 0, 0.9, 1, 0, 0, 0, 0, 0, 0.9, 0, 1.1, 1.2, 0, 0, 0, 0, 1, 1.1, 0, 1.3, 1.4, 0, 0, 0, 0, 1.2, 1.3, 0, 1.5, 0, 0, 0, 0, 0, 1.4, 1.5, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "na", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2, 0.841470984807897, 2, 8, 0.909297426825682, 4, 3, -0.756802495307928, 8, 1, 0.989358246623382, 3, 9, 0.141120008059867, 9, 4, 0.412118485241757, 5, 6, -0.958924274663138, 7, 5, 0.656986598718789],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [3, 8],
+        "rows": [
+          "x",
+          "y",
+          "g"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [0, -0.142857142857143, 0, 0],
+          "kind": ["na", "finite", "na", "na"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [0, 0, 0, 0, 0, 0, 0, 0],
+            "kind": ["na", "na", "na", "na", "na", "na", "na", "na"]
+          },
+          "expected": {
+            "value": [-0.142857142857143, 0, -0, -0.142857142857143, -0.142857142857143, -0.142857142857143, -0.142857142857143, -0.142857142857143],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0.607178330647772, 0, 0, 0.362890676997247, 0.358277831385133, 0.355747018690602, 0.451732800226594, 0.599643681811533],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          },
+          "p.value": {
+            "value": [0, 0, 0, 0, 0, 0, 0, 0],
+            "kind": ["na", "na", "na", "na", "na", "na", "na", "na"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "data_frame"
+      },
+      "signed": {
+        "value": {
+          "value": [0, 0, 0, 0, 0, 0, 0, 0],
+          "kind": ["na", "na", "na", "na", "na", "na", "na", "na"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "scc": {
+        "value": {
+          "value": 0,
+          "kind": "na"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "matrix": {
+        "value": {
+          "value": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "kind": ["na", "na", "na", "na", "na", "na", "na", "na", "na"]
+        },
+        "dim": [3, 3],
+        "rows": [
+          "x",
+          "y",
+          "g"
+        ],
+        "cols": [
+          "x",
+          "y",
+          "g"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          },
+          "expected": {
+            "value": [-0.142857142857143, -0.142857142857143, -0.142857142857143],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          },
+          "p.value": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          },
+          "p.adj": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["x", "y", "g"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "constant": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [2, 2, 2, 2, 2, 2, 2, 2],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [0, 0.3, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0.6, 0, 0, 0, 0, 0.4, 0.5, 0, 0.7, 0.8, 0, 0, 0, 0, 0, 0, 0, 0.9, 1, 0, 0, 0, 0, 0, 0.9, 0, 1.1, 1.2, 0, 0, 0, 0, 1, 1.1, 0, 1.3, 1.4, 0, 0, 0, 0, 1.2, 1.3, 0, 1.5, 0, 0, 0, 0, 0, 1.4, 1.5, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "na", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [0, -0.142857142857143, 0, 0],
+          "kind": ["na", "finite", "na", "na"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [0, 0, 0, 0, 0, 0, 0, 0],
+            "kind": ["nan", "nan", "nan", "nan", "nan", "nan", "nan", "nan"]
+          },
+          "expected": {
+            "value": [-0.142857142857143, 0, -0, -0.142857142857143, -0.142857142857143, -0.142857142857143, -0.142857142857143, -0.142857142857143],
+            "kind": ["finite", "na", "finite", "finite", "finite", "finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0, 0, 0, 0, 0, 0, 0, 0],
+            "kind": ["nan", "na", "nan", "nan", "nan", "nan", "nan", "nan"]
+          },
+          "p.value": {
+            "value": [0, 0, 0, 0, 0, 0, 0, 0],
+            "kind": ["nan", "na", "nan", "nan", "nan", "nan", "nan", "nan"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "data_frame"
+      },
+      "scc": {
+        "value": {
+          "value": 0,
+          "kind": "na"
+        },
+        "names": {},
+        "type": "vector"
+      }
+    }
+  },
+  "n0": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [],
+          "kind": []
+        },
+        "names": [],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [],
+          "kind": []
+        },
+        "dim": [0, 0],
+        "rows": [],
+        "cols": [],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [],
+          "kind": []
+        },
+        "dim": [2, 0],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "error": "mean(): object has no elements"
+      },
+      "dep": {
+        "value": {
+          "value": [0, 1, 0, 0],
+          "kind": ["nan", "finite", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [],
+            "kind": []
+          },
+          "expected": {
+            "value": [],
+            "kind": []
+          },
+          "sd": {
+            "value": [],
+            "kind": []
+          },
+          "p.value": {
+            "value": [],
+            "kind": []
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": [],
+        "type": "data_frame"
+      },
+      "scc": {
+        "value": {
+          "value": 0,
+          "kind": "nan"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "matrix": {
+        "error": "mean(): object has no elements"
+      },
+      "patterns": {
+        "error": "mean(): object has no elements"
+      }
+    }
+  },
+  "n1": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": 1,
+          "kind": "finite"
+        },
+        "names": "c1",
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": 1,
+          "kind": "finite"
+        },
+        "dim": [1, 1],
+        "rows": [
+          "c1"
+        ],
+        "cols": [
+          "c1"
+        ],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2],
+          "kind": ["finite", "finite"]
+        },
+        "dim": [2, 1],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "c1"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [0, 0, 0, 0],
+          "kind": ["nan", "neg_inf", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "dep": {
+        "value": {
+          "value": [0, 0, 0, 0],
+          "kind": ["nan", "neg_inf", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": 0,
+            "kind": "nan"
+          },
+          "expected": {
+            "value": 0,
+            "kind": "neg_inf"
+          },
+          "sd": {
+            "value": 0,
+            "kind": "nan"
+          },
+          "p.value": {
+            "value": 0,
+            "kind": "nan"
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": "c1",
+        "type": "data_frame"
+      },
+      "scc": {
+        "value": {
+          "value": 0,
+          "kind": "nan"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "matrix": {
+        "value": {
+          "value": [0, 0, 0, 0],
+          "kind": ["nan", "nan", "nan", "nan"]
+        },
+        "dim": [2, 2],
+        "rows": [],
+        "cols": [],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "expected": {
+            "value": [0, 0],
+            "kind": ["neg_inf", "neg_inf"]
+          },
+          "sd": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.value": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.adj": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["1", "2"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "n2": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 2],
+          "kind": ["finite", "finite"]
+        },
+        "names": ["c1", "c2"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [1, 0, 0, 1],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 2],
+        "rows": [
+          "c1",
+          "c2"
+        ],
+        "cols": [
+          "c1",
+          "c2"
+        ],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2, 3, 4],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 2],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "c1",
+          "c2"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [1, -1, 0, 0],
+          "kind": ["finite", "finite", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "dep": {
+        "value": {
+          "value": [1, -1, 0, 0],
+          "kind": ["finite", "finite", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [1, 1],
+            "kind": ["finite", "finite"]
+          },
+          "expected": {
+            "value": [-1, -1],
+            "kind": ["finite", "finite"]
+          },
+          "sd": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.value": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": ["c1", "c2"],
+        "type": "data_frame"
+      },
+      "scc": {
+        "value": {
+          "value": 1,
+          "kind": "finite"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "matrix": {
+        "value": {
+          "value": [1, 1, 1, 1],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 2],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "a",
+          "b"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [1, 1],
+            "kind": ["finite", "finite"]
+          },
+          "expected": {
+            "value": [-1, -1],
+            "kind": ["finite", "finite"]
+          },
+          "sd": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.value": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.adj": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["a", "b"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "n3": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 2, 3],
+          "kind": ["finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [1, 0, 0, 0, 1, 0, 0, 0, 1],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [3, 3],
+        "rows": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2, 3, 4, 5, 6],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 3],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [1, -0.5, 0, 0],
+          "kind": ["finite", "finite", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "dep": {
+        "value": {
+          "value": [1, -0.5, 0, 0],
+          "kind": ["finite", "finite", "nan", "nan"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [1.5, 0, 1.5],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "expected": {
+            "value": [-0.5, -0.5, -0.5],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0.707106781186548, 0.707106781186548, 0.707106781186548],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "p.value": {
+            "value": [0.00233886749052359, 0.239750061093477, 0.00233886749052359],
+            "kind": ["finite", "finite", "finite"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": ["c1", "c2", "c3"],
+        "type": "data_frame"
+      },
+      "scc": {
+        "value": {
+          "value": 1,
+          "kind": "finite"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "matrix": {
+        "value": {
+          "value": [1, 1, 1, 1],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 2],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "a",
+          "b"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [1, 1],
+            "kind": ["finite", "finite"]
+          },
+          "expected": {
+            "value": [-0.5, -0.5],
+            "kind": ["finite", "finite"]
+          },
+          "sd": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.value": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          },
+          "p.adj": {
+            "value": [0, 0],
+            "kind": ["nan", "nan"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["a", "b"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "n4": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 2, 3, 4],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [4, 4],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "type": "matrix"
+      },
+      "mat": {
+        "value": {
+          "value": [1, 2, 3, 4, 5, 6, 7, 8],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 4],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [1, -0.333333333333333, 0.679869268479038, 0.0249301018784535],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "dep": {
+        "value": {
+          "value": [1, -0.333333333333333, 0.679869268479038, 0.0249301018784535],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "lisa": {
+        "columns": {
+          "observed": {
+            "value": [1.8, 0.2, 0.2, 1.8],
+            "kind": ["finite", "finite", "finite", "finite"]
+          },
+          "expected": {
+            "value": [-0.333333333333333, -0.333333333333333, -0.333333333333333, -0.333333333333333],
+            "kind": ["finite", "finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0.82192186706253, 0.82192186706253, 0.82192186706253, 0.82192186706253],
+            "kind": ["finite", "finite", "finite", "finite"]
+          },
+          "p.value": {
+            "value": [0.00472208284391629, 0.258206134198019, 0.258206134198019, 0.00472208284391629],
+            "kind": ["finite", "finite", "finite", "finite"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "rows": ["c1", "c2", "c3", "c4"],
+        "type": "data_frame"
+      },
+      "scc": {
+        "value": {
+          "value": 1,
+          "kind": "finite"
+        },
+        "names": {},
+        "type": "vector"
+      },
+      "matrix": {
+        "value": {
+          "value": [1, 1, 1, 1],
+          "kind": ["finite", "finite", "finite", "finite"]
+        },
+        "dim": [2, 2],
+        "rows": [
+          "a",
+          "b"
+        ],
+        "cols": [
+          "a",
+          "b"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [1, 1],
+            "kind": ["finite", "finite"]
+          },
+          "expected": {
+            "value": [-0.333333333333333, -0.333333333333333],
+            "kind": ["finite", "finite"]
+          },
+          "sd": {
+            "value": [0.679869268479038, 0.679869268479038],
+            "kind": ["finite", "finite"]
+          },
+          "p.value": {
+            "value": [0.0249301018784535, 0.0249301018784535],
+            "kind": ["finite", "finite"]
+          },
+          "p.adj": {
+            "value": [0.0249301018784535, 0.0249301018784535],
+            "kind": ["finite", "finite"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["a", "b"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "reorder": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [7, 5, 9, 3, 8, 4, 2, 1],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c8", "c7", "c6", "c5", "c4", "c3", "c2", "c1"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [0, 1.5, 1.4, 0, 0, 0, 0, 0, 1.5, 0, 1.3, 1.2, 0, 0, 0, 0, 1.4, 1.3, 0, 1.1, 1, 0, 0, 0, 0, 1.2, 1.1, 0, 0.9, 0, 0, 0, 0, 0, 1, 0.9, 0, 0, 0, 0, 0, 0, 0, 0.8, 0.7, 0, 0.5, 0.4, 0, 0, 0, 0, 0.6, 0, 0, 0.3, 0, 0, 0, 0, 0, 0, 0.3, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "na", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c8",
+          "c7",
+          "c6",
+          "c5",
+          "c4",
+          "c3",
+          "c2",
+          "c1"
+        ],
+        "cols": [
+          "c8",
+          "c7",
+          "c6",
+          "c5",
+          "c4",
+          "c3",
+          "c2",
+          "c1"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "value": {
+          "value": [0, -0.142857142857143, 0, 0],
+          "kind": ["na", "finite", "na", "na"]
+        },
+        "names": ["observed", "expected", "sd", "p.value"],
+        "type": "vector"
+      },
+      "scc": {
+        "value": {
+          "value": 0,
+          "kind": "na"
+        },
+        "names": {},
+        "type": "vector"
+      }
+    }
+  },
+  "bad_names": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 2, 4, 8, 3, 9, 5, 7],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["bad", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+        "type": "vector"
+      },
+      "w": {
+        "value": {
+          "value": [0, 0.3, 0, 0, 0, 0, 0, 0, 0.3, 0, 0, 0.6, 0, 0, 0, 0, 0.4, 0.5, 0, 0.7, 0.8, 0, 0, 0, 0, 0, 0, 0, 0.9, 1, 0, 0, 0, 0, 0, 0.9, 0, 1.1, 1.2, 0, 0, 0, 0, 1, 1.1, 0, 1.3, 1.4, 0, 0, 0, 0, 1.2, 1.3, 0, 1.5, 0, 0, 0, 0, 0, 1.4, 1.5, 0],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "na", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [8, 8],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "cols": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6",
+          "c7",
+          "c8"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "moran": {
+        "error": "Names in feature vector and adjacency weight matrix do not agree."
+      },
+      "matrix": {
+        "value": {
+          "value": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+          "kind": ["na", "na", "na", "na", "na", "na", "na", "na", "na"]
+        },
+        "dim": [3, 3],
+        "rows": [
+          "x",
+          "y",
+          "g"
+        ],
+        "cols": [
+          "x",
+          "y",
+          "g"
+        ],
+        "type": "matrix"
+      },
+      "patterns": {
+        "columns": {
+          "observed": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          },
+          "expected": {
+            "value": [-0.142857142857143, -0.142857142857143, -0.142857142857143],
+            "kind": ["finite", "finite", "finite"]
+          },
+          "sd": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          },
+          "p.value": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          },
+          "p.adj": {
+            "value": [0, 0, 0],
+            "kind": ["na", "na", "na"]
+          }
+        },
+        "names": ["observed", "expected", "sd", "p.value", "p.adj"],
+        "rows": ["x", "y", "g"],
+        "type": "data_frame"
+      }
+    }
+  },
+  "errors": {
+    "inputs": [],
+    "calls": {
+      "pv_lesser": {
+        "error": "'arg' should be one of “two.sided”, “less”, “greater”"
+      },
+      "pv": {
+        "error": "the condition has length > 1"
+      }
+    }
+  },
+  "tor": {
+    "inputs": {
+      "x": {
+        "value": {
+          "value": [1, 2, 4, 8, 3, 9],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6"],
+        "type": "vector"
+      },
+      "y": {
+        "value": {
+          "value": [2, 8, 3, 1, 9, 4],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "names": ["c1", "c2", "c3", "c4", "c5", "c6"],
+        "type": "vector"
+      },
+      "pos": {
+        "value": {
+          "value": [0, 0.142857142857143, 0.285714285714286, 0.428571428571429, 0.571428571428571, 0.714285714285714, 0, 0.415571854993052, 0.755975365146732, 0.959638582966685, 0.989723048859821, 0.84078710579525],
+          "kind": ["finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite", "finite"]
+        },
+        "dim": [6, 2],
+        "rows": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5",
+          "c6"
+        ],
+        "cols": [
+          "x",
+          "y"
+        ],
+        "type": "matrix"
+      }
+    },
+    "calls": {
+      "test": {
+        "value": {
+          "value": 0.666666666666667,
+          "kind": "finite"
+        },
+        "names": {},
+        "type": "vector"
+      }
+    }
+  }
+}
