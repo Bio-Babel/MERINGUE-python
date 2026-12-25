@@ -1,0 +1,51 @@
+id: meringue.spatial_pattern_grouping
+title: Group selected genes into spatial-pattern modules
+description: Build a spatial graph for an already selected gene set, compute pairwise spatial cross-correlation,
+  and summarize hierarchical/dynamic-tree-cut modules as standardized spatial profiles.
+task_tags:
+- spatial-transcriptomics
+- spatial-cross-correlation
+- clustering
+when_to_use:
+- Use after Moran/LISA filtering when the goal is co-patterning gene modules.
+when_not_to_use:
+- Use spatial_autocorrelation first if genes have not yet been selected.
+inputs:
+- name: positions
+  kind: pandas.DataFrame
+  description: Cell coordinates used for optional profile interpolation.
+  requirements:
+  - cell identifiers match expression columns
+- name: expression
+  kind: pandas.DataFrame
+  description: Selected genes-by-cells expression, normally restricted to significant genes.
+  requirements:
+  - at least two genes
+  - columns match graph cells
+steps:
+- symbol: meringue.get_spatial_neighbors
+  purpose: Build the spatial adjacency for the selected gene matrix.
+  args:
+    pos: $inputs.positions
+    verbose: false
+- symbol: meringue.spatial_cross_cor_matrix
+  purpose: Measure shared spatial variation for every selected gene pair.
+  args:
+    mat: $inputs.expression
+    weight: $steps.meringue.get_spatial_neighbors.output
+- symbol: meringue.group_sig_spatial_patterns
+  purpose: Cluster the SCC matrix and return module membership and profiles.
+  args:
+    pos: $inputs.positions
+    mat: $inputs.expression
+    scc: $steps.meringue.spatial_cross_cor_matrix.output
+    hclust_method: ward.D
+    deep_split: 2
+    plot: false
+    verbose: false
+templates:
+- meringue.spatial_pattern_grouping
+outputs:
+- result.spatial_weights
+- result.spatial_cross_cor
+- result.pattern_groups

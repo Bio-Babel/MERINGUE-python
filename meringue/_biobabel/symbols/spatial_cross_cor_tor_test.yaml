@@ -1,0 +1,70 @@
+id: meringue.spatial_cross_cor_tor_test
+import_path: meringue.spatial_cross_cor_tor_test
+kind: function
+signature: 'spatial_cross_cor_tor_test(x: VectorLike, y: VectorLike, pos: pd.DataFrame, k: int = 4, n: int = 1000,
+  ncores: int = 1, plot: bool = False, **plot_kwargs: object) -> float'
+purpose: Test SCC against toroidal shifts with rebuilt Delaunay weights.
+description: Test SCC against toroidal coordinate shifts, rebuilding Delaunay weights for the observed graph and
+  every shift. Fixed iteration seeds make results independent of ncores; pos must support the same 2D/3D Delaunay
+  path as get_spatial_neighbors.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Named expression vectors.
+- name: y
+  type: VectorLike
+  required: true
+  default: null
+  description: Expression vector for the second gene.
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell positions.
+- name: k
+  type: int
+  required: false
+  default: 4
+  description: int Number of toroidal boxes per axis.
+- name: n
+  type: int
+  required: false
+  default: 1000
+  description: int Number of shifts.
+- name: ncores
+  type: int
+  required: false
+  default: 1
+  description: int Retained for parity; shifts have fixed iteration seeds.
+- name: plot
+  type: bool
+  required: false
+  default: false
+  description: bool Whether to draw the null histogram.
+- name: plot_kwargs
+  type: object
+  required: false
+  default: null
+  description: object Histogram options.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object; plot=True may
+  create a null histogram
+returns: float two-sided toroidal-shift p-value including the observed statistic.
+requires: []
+writes:
+- result.spatial_cross_cor_tor_pvalue
+examples:
+- meringue.spatial_cross_cor_tor_test(gexp_a, gexp_b, pos, k=4, n=99, plot=False)
+failure_fixes:
+- when: Delaunay or dimension errors occur
+  suggest:
+  - supply nondegenerate 2D or 3D positions aligned to expression
+  explanation: The test constructs a fresh spatial graph for every toroidal shift.
+- when: TypeError reports duplicate histogram breaks
+  suggest:
+  - omit breaks from plot_kwargs
+  explanation: The null histogram receives an implementation-provided breaks value.
+related:
+- meringue.spatial_cross_cor_test
+- meringue.get_spatial_neighbors

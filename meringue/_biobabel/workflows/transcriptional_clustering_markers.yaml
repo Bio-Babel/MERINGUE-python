@@ -1,0 +1,55 @@
+id: meringue.transcriptional_clustering_markers
+title: Transcriptional clustering and marker discovery
+description: Cluster cells in PC space, run one-versus-all differential expression using those communities, and
+  visualize the same labels in a supplied embedding.
+task_tags:
+- clustering
+- differential-expression
+- marker-genes
+when_to_use:
+- Use when cell communities should be defined by transcriptional similarity alone.
+when_not_to_use:
+- Use spatially_informed_clustering when spatial paths should weight transcriptional edges.
+inputs:
+- name: pcs
+  kind: pandas.DataFrame
+  description: Cells-by-principal-components matrix with cell identifiers.
+  requirements:
+  - finite numeric values
+  - k no greater than cell count
+- name: expression
+  kind: pandas.DataFrame
+  description: Genes-by-cells expression for marker testing.
+  requirements:
+  - columns cover the clustered cells
+- name: embedding
+  kind: pandas.DataFrame
+  description: Cells-by-two-coordinates visualization using the same cell identifiers.
+  requirements:
+  - row identifiers match pcs.index
+steps:
+- symbol: meringue.get_clusters
+  purpose: Build a PC-space ANN graph and detect Louvain communities.
+  args:
+    pcs: $inputs.pcs
+    k: 5
+    verbose: false
+- symbol: meringue.get_differential_genes
+  purpose: Test every gene in each community against all remaining cells.
+  args:
+    counts: $inputs.expression
+    groups: $steps.meringue.get_clusters.output
+    verbose: false
+- symbol: meringue.plot_embedding
+  purpose: Render community labels without opening a GUI.
+  args:
+    emb: $inputs.embedding
+    groups: $steps.meringue.get_clusters.output
+    show_legend: true
+    show: false
+templates:
+- meringue.transcriptional_clustering_markers
+outputs:
+- result.clusters
+- result.differential_expression
+- result.embedding_axes

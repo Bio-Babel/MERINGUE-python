@@ -61,6 +61,8 @@ Issues              = "https://github.com/Bio-Babel/MERINGUE-python/issues"
 Documentation       = "https://github.com/Bio-Babel/MERINGUE-python#readme"
 "Upstream (R package)" = "https://github.com/JEFworks-Lab/MERINGUE"
 
+[project.entry-points."biobabel.manifest"]
+meringue = "meringue._biobabel:get_manifest"
 [tool.scikit-build]
 cmake.source-dir = "meringue/_native"
 cmake.version = ">=3.25"
@@ -72,3 +74,6 @@ sdist.exclude = ["tutorials/", "docs/", "tests/", "site/", "mkdocs.yml", ".githu
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --import-mode=importlib"
+
+[tool.biobabel]
+contract_class = "analysis"

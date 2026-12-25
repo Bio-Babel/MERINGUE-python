@@ -1,0 +1,89 @@
+id: meringue.group_sig_spatial_patterns
+import_path: meringue.group_sig_spatial_patterns
+kind: function
+signature: 'group_sig_spatial_patterns(pos: pd.DataFrame, mat: MatrixLike, scc: pd.DataFrame, hclust_method: str
+  = "complete", trim: float = 0, deep_split: int = 0, min_cluster_size: int = 0, power: float = 1, plot: bool =
+  True, verbose: bool = True, **plot_kwargs: Any) -> dict[str, Any]'
+purpose: Group significant patterns by R-compatible hierarchical clustering.
+description: Cluster a gene-by-gene spatial cross-correlation matrix with R-compatible hierarchical clustering and
+  dynamicTreeCut. Each module is summarized as a standardized cell-profile Series; plot=True interpolates those
+  profiles.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell positions for optional pattern interpolation.
+- name: mat
+  type: MatrixLike
+  required: true
+  default: null
+  description: pd.DataFrame | np.ndarray Genes × cells expression.
+- name: scc
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Gene × gene spatial cross-correlation.
+- name: hclust_method
+  type: str
+  required: false
+  default: complete
+  description: str R ``hclust`` linkage method.
+- name: trim
+  type: float
+  required: false
+  default: 0
+  description: float Winsorization quantile passed to pattern summarization.
+- name: deep_split
+  type: int
+  required: false
+  default: 0
+  description: int dynamicTreeCut deepSplit parameter.
+- name: min_cluster_size
+  type: int
+  required: false
+  default: 0
+  description: int Minimum dynamicTreeCut cluster size.
+- name: power
+  type: float
+  required: false
+  default: 1
+  description: float Power applied to shifted negative SCC distances.
+- name: plot
+  type: bool
+  required: false
+  default: true
+  description: bool Plot each pattern through interpolation.
+- name: verbose
+  type: bool
+  required: false
+  default: true
+  description: bool Print group counts.
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Any Interpolation plotting options.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object; plot=True may
+  create interpolation figures
+returns: dict with hc (hierarchy), groups (categorical gene membership), and prs (pattern ID to cell-profile Series).
+requires:
+- result.spatial_cross_cor
+writes:
+- result.pattern_groups
+examples:
+- meringue.group_sig_spatial_patterns(pos, selected_expression, scc, hclust_method="ward.D", deep_split=2, plot=False,
+  verbose=False)
+failure_fixes:
+- when: KeyError occurs while selecting expression rows
+  suggest:
+  - subset mat to the same genes and order as scc.index
+  explanation: Group profiles are built from mat rows selected by the SCC gene labels.
+- when: Clustering fails on a one-gene SCC matrix
+  suggest:
+  - supply at least two genes for hierarchical grouping
+  explanation: The implementation constructs a hierarchy and distance matrix from the gene-by-gene input.
+related:
+- meringue.spatial_cross_cor_matrix
+- meringue.filter_spatial_patterns
+- meringue.interpolate

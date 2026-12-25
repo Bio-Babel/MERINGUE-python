@@ -1,0 +1,40 @@
+id: meringue.spatial_cross_cor
+import_path: meringue.spatial_cross_cor
+kind: function
+signature: 'spatial_cross_cor(x: VectorLike, y: VectorLike, weight: pd.DataFrame) -> float'
+purpose: Compute scalar SCC with R's public ``na.rm=TRUE`` algorithm.
+description: Compute scalar spatial cross-correlation with the public R na.rm=TRUE algorithm. x is strictly aligned
+  to weight names; y uses nonstrict first-match alignment and missing unmatched names become NaN.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Equal-length named vectors.
+- name: y
+  type: VectorLike
+  required: true
+  default: null
+  description: Expression vector for the second gene; unmatched names become missing values.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: float SCC, or NaN when the statistic is undefined.
+requires:
+- result.spatial_weights
+writes:
+- result.spatial_cross_cor
+examples:
+- meringue.spatial_cross_cor(gexp_a, gexp_b, weight)
+failure_fixes:
+- when: ValueError says x and weight names do not agree
+  suggest:
+  - provide a named x Series covering all adjacency rows
+  explanation: Only x receives strict name validation; y intentionally follows R nonstrict indexing.
+related:
+- meringue.spatial_cross_cor_matrix
+- meringue.inter_cell_type_spatial_cross_cor
+- meringue.spatial_cross_cor_test

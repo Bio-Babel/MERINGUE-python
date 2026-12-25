@@ -1,0 +1,63 @@
+id: meringue.clean_counts
+import_path: meringue.clean_counts
+kind: function
+signature: 'clean_counts( counts: CountsInput, min_lib_size: float = 1, max_lib_size: float = np.inf, min_reads:
+  float = 1, min_detected: float = 1, verbose: bool = False, plot: bool = True, ) -> pd.DataFrame'
+purpose: Filter genes and cells using MERINGUE's strict count thresholds.
+description: Filter genes and cells with strict R-compatible count thresholds. Missing values are rejected; the
+  result is a genes-by-cells DataFrame with sparse float columns and original identifiers for retained entries.
+parameters:
+- name: counts
+  type: CountsInput
+  required: true
+  default: null
+  description: Genes-by-cells counts as a DataFrame or SciPy sparse matrix.
+- name: min_lib_size
+  type: float
+  required: false
+  default: 1
+  description: Strict lower bound on each cell count sum.
+- name: max_lib_size
+  type: float
+  required: false
+  default: np.inf
+  description: Strict upper bound on each cell count sum.
+- name: min_reads
+  type: float
+  required: false
+  default: 1
+  description: Strict lower bound on each gene count sum.
+- name: min_detected
+  type: float
+  required: false
+  default: 1
+  description: Strict lower bound on the number of cells with a positive count for each gene.
+- name: verbose
+  type: bool
+  required: false
+  default: false
+  description: Emit progress messages through logging.
+- name: plot
+  type: bool
+  required: false
+  default: true
+  description: Plot post-filter cell and gene depth histograms.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object; plot=True may
+  create diagnostic figures
+returns: pandas.DataFrame of filtered genes × cells with SparseDtype(float, 0.0) columns.
+requires: []
+writes:
+- result.clean_counts
+examples:
+- meringue.clean_counts(counts, min_reads=100, min_lib_size=100, plot=False)
+failure_fixes:
+- when: ValueError reports NA subscripts
+  suggest:
+  - remove or explicitly impute missing counts before filtering
+  explanation: clean_counts rejects any NaN instead of silently propagating it through sparse filtering.
+- when: ValueError reports at least two dimensions
+  suggest:
+  - relax thresholds or supply more genes/cells
+  explanation: The upstream sparse-subscript behavior errors when filtering leaves a degenerate matrix.
+related:
+- meringue.normalize_counts

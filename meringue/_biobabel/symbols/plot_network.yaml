@@ -1,0 +1,71 @@
+id: meringue.plot_network
+import_path: meringue.plot_network
+kind: function
+signature: 'plot_network( pos: pd.DataFrame, adj: pd.DataFrame, col: str | Sequence[str] = "black", line_col: str
+  = "grey", line_power: float = 1, *, ax: Any = None, show: bool = True, **plot_kwargs: Any, ) -> Any'
+purpose: Draw every positive directed adjacency entry as a network edge.
+description: Draw one line segment for every positive directed adjacency entry. Positions are reordered by adjacency
+  row labels; a dimension mismatch warns before label-based selection.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell coordinates, named by cell.
+- name: adj
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell-by-cell adjacency weights.
+- name: col
+  type: str | Sequence[str]
+  required: false
+  default: black
+  description: str or sequence of str One node color, recycled by R, or one color per adjacency row.
+- name: line_col
+  type: str
+  required: false
+  default: grey
+  description: str Edge color.
+- name: line_power
+  type: float
+  required: false
+  default: 1
+  description: float Exponent applied to each positive weight for line width.
+- name: ax
+  type: Any
+  required: false
+  default: null
+  description: matplotlib.axes.Axes, optional Existing axes.
+- name: show
+  type: bool
+  required: false
+  default: true
+  description: bool Call pyplot.show before returning. **plot_kwargs Additional Matplotlib scatter options; ``main``
+    maps to ``title`` and ``cex`` overrides the default marker size of one R character unit.
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Additional Matplotlib scatter options; main maps to title and cex overrides marker size.
+mutates: execution_class=builder; mutates ax when supplied, otherwise creates a new Axes; returns_kind=new_or_existing_axes
+returns: matplotlib.axes.Axes with cell points and positive directed edge segments.
+requires:
+- result.spatial_weights
+writes:
+- result.network_axes
+examples:
+- meringue.plot_network(pos, weight, show=False)
+failure_fixes:
+- when: KeyError occurs while selecting positions
+  suggest:
+  - ensure pos.index contains every adjacency row identifier
+  explanation: Plotting aligns positions to adj.index rather than relying on row order.
+- when: UserWarning reports inconsistent dimensions
+  suggest:
+  - use one position row per adjacency row
+  explanation: The warning is emitted before the label-based subset is attempted.
+related:
+- meringue.get_spatial_neighbors
+- meringue.get_inter_cell_type_weight
+- meringue.plot_network_3d

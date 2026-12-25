@@ -1,0 +1,81 @@
+id: meringue.get_overdispersed_genes
+import_path: meringue.get_overdispersed_genes
+kind: function
+signature: 'get_overdispersed_genes( counts: CountsInput, gam_k: int = 5, alpha: float = 0.05, plot: bool = False,
+  use_unadjusted_pvals: bool = False, do_par: bool = True, max_adjusted_variance: float = 1e3, min_adjusted_variance:
+  float = 1e-3, verbose: bool = True, details: bool = False, ) -> pd.Series | dict[str, object]'
+purpose: Find genes whose variance exceeds a transcriptome-wide smooth trend.
+description: Fit a transcriptome-wide mean–variance trend and select genes with excess residual variance. Few finite-variance
+  genes force a linear-model fallback; details=True returns normalized counts, selected genes, and the fitted diagnostic
+  table.
+parameters:
+- name: counts
+  type: CountsInput
+  required: true
+  default: null
+  description: Genes-by-cells count matrix.
+- name: gam_k
+  type: int
+  required: false
+  default: 5
+  description: TPRS basis dimension; values below two or too few finite-variance genes select the linear fallback.
+- name: alpha
+  type: float
+  required: false
+  default: 0.05
+  description: Strict significance cutoff on adjusted or unadjusted log p-values.
+- name: plot
+  type: bool
+  required: false
+  default: false
+  description: Plot magnitude/variance and adjusted-variance trends.
+- name: use_unadjusted_pvals
+  type: bool
+  required: false
+  default: false
+  description: Select using unadjusted rather than adjusted log p-values.
+- name: do_par
+  type: bool
+  required: false
+  default: true
+  description: Accepted for R signature compatibility; Matplotlib layout is automatic.
+- name: max_adjusted_variance
+  type: float
+  required: false
+  default: 1000.0
+  description: Upper clamp for adjusted variances before scale factors.
+- name: min_adjusted_variance
+  type: float
+  required: false
+  default: 0.001
+  description: Lower clamp for adjusted variances before scale factors.
+- name: verbose
+  type: bool
+  required: false
+  default: true
+  description: Emit progress messages through logging.
+- name: details
+  type: bool
+  required: false
+  default: false
+  description: Return mat, ods, and df instead of only selected gene names.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object; plot=True may
+  create two diagnostic panels
+returns: pandas.Series of selected gene names by default; with details=True, dict with mat, ods, and df.
+requires: []
+writes:
+- result.overdispersion
+examples:
+- meringue.get_overdispersed_genes(counts, gam_k=1, details=True, verbose=False)
+failure_fixes:
+- when: ValueError says no finite genes are available
+  suggest:
+  - provide count data with at least one finite, nonconstant gene variance
+  explanation: The variance trend cannot be fitted from entirely constant or missing-variance input.
+- when: Unexpectedly few genes use the GAM branch
+  suggest:
+  - check gam_k against the number of finite-variance genes
+  explanation: The implementation switches to the linear model when n_finite < 1.5 * gam_k.
+related:
+- meringue.normalize_counts
+- meringue.get_differential_genes

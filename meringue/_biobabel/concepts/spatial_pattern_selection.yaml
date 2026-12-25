@@ -1,0 +1,28 @@
+id: meringue.spatial_pattern_selection
+name: Global Moran selection with local LISA support
+description: A spatial-pattern call combines a global Moran test, BH adjustment across genes, and an optional local-support
+  filter. The thresholds are strict and missing local evidence is preserved rather than treated as a clean failure.
+category: statistical-interpretation
+invariants:
+- Compute get_spatial_patterns before filter_spatial_patterns on the same expression matrix and graph.
+- Interpret p.adj as Benjamini–Hochberg adjustment across the tested genes, not within individual cells.
+- Require both strict significance and a LISA-support fraction strictly greater than min_percent_cells.
+- Preserve NaN selections and inspect details=True output instead of converting missing evidence to false support.
+- Subset expression to selected gene identifiers before computing the SCC matrix used for pattern grouping.
+mental_model: 'For R users:
+
+  This is the upstream Moran-plus-LISA filtering logic, including strict comparisons and R''s missing-index behavior.
+
+
+  For Python users:
+
+  The filter returns names by default or a detailed table on request. Use the detailed table to audit minPercentCells
+  and missing rows.
+
+
+  General:
+
+  Global autocorrelation alone does not establish that local hotspots drive the gene-level pattern; the second filter
+  asks that question explicitly.'
+related_concepts:
+- meringue.neighbor_graph_semantics

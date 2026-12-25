@@ -1,0 +1,40 @@
+id: meringue.get_cross_layer_neighbors
+import_path: meringue.get_cross_layer_neighbors
+kind: function
+signature: 'get_cross_layer_neighbors( layers: Sequence[pd.DataFrame], k: int = 3 ) -> pd.DataFrame'
+purpose: Find mutual neighbors between each consecutive pair of layers.
+description: Find mutual neighbors between each consecutive pair of tissue layers and concatenate identifiers in
+  layer order. At least two layers with equal coordinate-column counts are required; empty layers contribute no
+  edges.
+parameters:
+- name: layers
+  type: Sequence[pd.DataFrame]
+  required: true
+  default: null
+  description: sequence of pandas.DataFrame Position matrices.  Their row identifiers are concatenated in list order;
+    only consecutive layers are compared.
+- name: k
+  type: int
+  required: false
+  default: 3
+  description: 'int, default: 3 Neighbors requested for each consecutive pair.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Integer pandas.DataFrame adjacency over concatenated layer identifiers, with edges only between consecutive
+  layers.
+requires: []
+writes:
+- result.spatial_weights
+examples:
+- meringue.get_cross_layer_neighbors([pos_l1, pos_l2, pos_l3], k=3)
+failure_fixes:
+- when: ValueError reports subscript out of bounds
+  suggest:
+  - provide at least two layer DataFrames
+  explanation: A single layer cannot form a consecutive pair.
+- when: ValueError reports mismatched column counts
+  suggest:
+  - give every layer the same coordinate dimensionality
+  explanation: Layer coordinates are bound positionally using the first layer’s columns.
+related:
+- meringue.get_mnn
+- meringue.get_spatial_patterns

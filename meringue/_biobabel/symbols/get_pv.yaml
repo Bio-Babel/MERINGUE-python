@@ -1,0 +1,50 @@
+id: meringue.get_pv
+import_path: meringue.get_pv
+kind: function
+signature: 'get_pv(obs: float | np.ndarray | pd.Series, ei: float | np.ndarray | pd.Series, sdi: float | np.ndarray
+  | pd.Series, alternative: Alternative) -> float | np.ndarray | pd.Series'
+purpose: Compute normal-tail p-values with R's two-sided branch.
+description: Compute normal-tail p-values with R two-sided branching and zero/negative-standard-deviation behavior.
+  alternative accepts exact values or unique prefixes; vector inputs are supported for one-sided tests, while the
+  two-sided branch requires a scalar condition.
+parameters:
+- name: obs
+  type: float | np.ndarray | pd.Series
+  required: true
+  default: null
+  description: float | np.ndarray | pd.Series Observed statistic.
+- name: ei
+  type: float | np.ndarray | pd.Series
+  required: true
+  default: null
+  description: float | np.ndarray | pd.Series Expected value.
+- name: sdi
+  type: float | np.ndarray | pd.Series
+  required: true
+  default: null
+  description: float | np.ndarray | pd.Series Standard deviation.
+- name: alternative
+  type: Alternative
+  required: true
+  default: null
+  description: '{''two.sided'', ''less'', ''greater''} Alternative hypothesis.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: float, numpy.ndarray, or pandas.Series matching the observed-statistic input shape; Series input retains
+  its index.
+requires: []
+writes:
+- result.p_value
+examples:
+- meringue.get_pv(observed, expected, sd, alternative="greater")
+failure_fixes:
+- when: ValueError says the condition has length greater than one
+  suggest:
+  - use less/greater for vector inputs or supply scalar two-sided moments
+  explanation: The R two-sided if condition is evaluated before vectorized tail selection.
+- when: ValueError rejects alternative
+  suggest:
+  - use two.sided, less, greater, or an unambiguous prefix
+  explanation: match.arg-style exact and unique-prefix matching is preserved.
+related:
+- meringue.moran_test
+- meringue.lisa_test

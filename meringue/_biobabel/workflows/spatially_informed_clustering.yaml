@@ -1,0 +1,55 @@
+id: meringue.spatially_informed_clustering
+title: Spatially informed transcriptional clustering
+description: Construct a spatial graph, use shortest spatial-path distances to weight a PC-space nearest-neighbor
+  graph, and visualize the resulting communities.
+task_tags:
+- clustering
+- spatial-transcriptomics
+- graph
+when_to_use:
+- Use when local spatial connectivity should inform transcriptional community detection.
+when_not_to_use:
+- Use transcriptional_clustering_markers for a purely expression-defined partition.
+inputs:
+- name: pcs
+  kind: pandas.DataFrame
+  description: Cells-by-principal-components matrix with cell identifiers.
+  requirements:
+  - finite numeric values
+  - identifiers covered by spatial graph
+- name: positions
+  kind: pandas.DataFrame
+  description: Cells-by-2D-or-3D coordinates for Delaunay graph construction.
+  requirements:
+  - row identifiers match pcs.index
+- name: embedding
+  kind: pandas.DataFrame
+  description: Cells-by-two-coordinates visualization using the same cell identifiers.
+  requirements:
+  - row identifiers match pcs.index
+steps:
+- symbol: meringue.get_spatial_neighbors
+  purpose: Build the spatial adjacency used for shortest-path distances.
+  args:
+    pos: $inputs.positions
+    verbose: false
+- symbol: meringue.get_spatially_informed_clusters
+  purpose: Weight PC-space neighbor edges by spatial path distance and cluster.
+  args:
+    pcs: $inputs.pcs
+    w: $steps.meringue.get_spatial_neighbors.output
+    k: 5
+    verbose: false
+- symbol: meringue.plot_embedding
+  purpose: Render spatially informed communities without opening a GUI.
+  args:
+    emb: $inputs.embedding
+    groups: $steps.meringue.get_spatially_informed_clusters.output
+    show_legend: true
+    show: false
+templates:
+- meringue.spatially_informed_clustering
+outputs:
+- result.spatial_weights
+- result.spatial_clusters
+- result.embedding_axes

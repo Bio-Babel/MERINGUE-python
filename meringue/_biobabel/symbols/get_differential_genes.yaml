@@ -1,0 +1,48 @@
+id: meringue.get_differential_genes
+import_path: meringue.get_differential_genes
+kind: function
+signature: 'get_differential_genes( counts: CountsInput, groups: pd.Series, verbose: bool = True, ) -> dict[object,
+  pd.DataFrame]'
+purpose: Run one-versus-all differential expression for every factor level.
+description: Run zero-aware one-versus-all Wilcoxon differential expression for every group level. groups must be
+  a named Series; missing or unlisted cells are dropped with a warning, and BH adjustment is performed over the
+  complete genes-by-groups matrix.
+parameters:
+- name: counts
+  type: CountsInput
+  required: true
+  default: null
+  description: Genes-by-cells read counts; sparse-backed DataFrames are accepted.
+- name: groups
+  type: pd.Series
+  required: true
+  default: null
+  description: Named cell annotations; missing or unlisted cells are dropped.
+- name: verbose
+  type: bool
+  required: false
+  default: true
+  description: Emit progress messages through logging.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: dict mapping each group level to a gene-indexed DataFrame with p.adj, Z, M, highest, and fe columns.
+requires: []
+writes:
+- result.differential_expression
+examples:
+- meringue.get_differential_genes(expression, groups, verbose=False)
+failure_fixes:
+- when: TypeError says groups must be a named pandas Series
+  suggest:
+  - pass a Series indexed by cell identifier
+  explanation: Group matching and factor reconstruction rely on the Series index and dtype.
+- when: ValueError reports at least two dimensions
+  suggest:
+  - ensure every tested group contains at least two cells
+  explanation: A one-cell group triggers the upstream sparse-subscript error.
+- when: UserWarning says missing cells are dropped
+  suggest:
+  - supply annotations for every expression column or intentionally restrict the matrix
+  explanation: Cells absent from the nonmissing group index are excluded from the comparison.
+related:
+- meringue.get_clusters
+- meringue.get_overdispersed_genes

@@ -1,0 +1,40 @@
+id: meringue.lisa_test
+import_path: meringue.lisa_test
+kind: function
+signature: 'lisa_test(x: VectorLike, weight: pd.DataFrame, alternative: Alternative = "greater") -> pd.DataFrame'
+purpose: Compute one local Moran statistic per cell.
+description: Compute one local Moran statistic per cell in adjacency row order. x is strictly aligned by weight
+  names; the result includes observed, expected, sd, and a normal-tail p-value per cell.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Named feature values.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+- name: alternative
+  type: Alternative
+  required: false
+  default: greater
+  description: '{''two.sided'', ''less'', ''greater''} Alternative hypothesis.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.DataFrame indexed by adjacency cell with observed, expected, sd, and p.value columns.
+requires:
+- result.spatial_weights
+writes:
+- result.lisa
+examples:
+- meringue.lisa_test(gexp, weight, alternative="greater")
+failure_fixes:
+- when: ValueError says feature and adjacency names do not agree
+  suggest:
+  - pass a named expression Series covering every adjacency row
+  explanation: LISA aligns the feature to the graph before computing local moments.
+related:
+- meringue.signed_lisa
+- meringue.filter_spatial_patterns
+- meringue.signed_lisa_plot

@@ -1,0 +1,28 @@
+id: meringue.identifier_alignment
+name: Identifier and matrix-orientation alignment
+description: MERINGUE threads cell identity through expression columns, position rows, and adjacency axes. Spatial
+  statistics either realign by those names or fail; inter-cell-type SCC is a deliberate positional exception.
+category: data-contract
+invariants:
+- Keep expression matrices oriented as genes by cells and position tables as cells by coordinates.
+- Use the same unique cell identifiers for expression columns, position rows, and both adjacency axes.
+- Align positions to retained expression columns after count filtering before building a graph.
+- Do not assume every spatial helper realigns inputs; inter_cell_type_spatial_cross_cor preserves positional order
+  after masking.
+mental_model: 'For R users:
+
+  The genes-by-cells orientation and R row/column names are retained. Character indexing by adjacency names is part
+  of the numerical contract, not cosmetic metadata.
+
+
+  For Python users:
+
+  pandas labels are semantic identifiers. Reset or rename indices only when you also update every connected expression,
+  position, and adjacency object.
+
+
+  General:
+
+  A graph built for one cell ordering is not safely reusable after an unrecorded subset or reorder.'
+related_concepts:
+- meringue.neighbor_graph_semantics

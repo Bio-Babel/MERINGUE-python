@@ -1,0 +1,74 @@
+id: meringue.plot_inter_cell_type_spatial_cross_cor
+import_path: meringue.plot_inter_cell_type_spatial_cross_cor
+kind: function
+signature: 'plot_inter_cell_type_spatial_cross_cor( gexp_a: pd.Series, gexp_b: pd.Series, group_a: Sequence[str],
+  group_b: Sequence[str], weight: pd.DataFrame, fun: Any = np.mean, *, ax: Any = None, show: bool = True, **plot_kwargs:
+  Any, ) -> Any'
+purpose: Plot gene A against aggregated neighboring gene B expression.
+description: Plot gene A expression in group A against aggregated gene B expression among each cell’s weight-one
+  neighbors. group_b is accepted for API compatibility but is not used to restrict neighbor selection.
+parameters:
+- name: gexp_a
+  type: pd.Series
+  required: true
+  default: null
+  description: pd.Series Named gene-expression vectors.
+- name: gexp_b
+  type: pd.Series
+  required: true
+  default: null
+  description: Named gene-B expression vector used for neighbor aggregation.
+- name: group_a
+  type: Sequence[str]
+  required: true
+  default: null
+  description: sequence of str Cells used as scatter observations.
+- name: group_b
+  type: Sequence[str]
+  required: true
+  default: null
+  description: sequence of str Accepted for API compatibility; upstream does not use this argument when selecting
+    neighbors (all weight-one neighbors contribute).
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell adjacency matrix; entries exactly equal to one are neighbors.
+- name: fun
+  type: Any
+  required: false
+  default: np.mean
+  description: callable Aggregator applied to each neighbor's gene-B vector, default mean.
+- name: ax
+  type: Any
+  required: false
+  default: null
+  description: matplotlib.axes.Axes, optional Existing axes.
+- name: show
+  type: bool
+  required: false
+  default: true
+  description: bool Call pyplot.show before returning. **plot_kwargs Additional Matplotlib scatter options; ``main``
+    maps to ``title``.
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Additional Matplotlib scatter options; main maps to title.
+mutates: execution_class=builder; mutates ax when supplied, otherwise creates a new Axes; returns_kind=new_or_existing_axes
+returns: matplotlib.axes.Axes containing the group-A scatter plot.
+requires:
+- result.spatial_weights
+writes:
+- result.inter_cell_type_plot_axes
+examples:
+- meringue.plot_inter_cell_type_spatial_cross_cor(gexp_a, gexp_b, group_a, group_b, weight, show=False)
+failure_fixes:
+- when: Neighbor values include cells outside group_b
+  suggest:
+  - pre-filter weight to cross-group edges when that restriction is desired
+  explanation: This plotting helper intentionally uses all entries exactly equal to one and does not consume group_b
+    for selection.
+related:
+- meringue.inter_cell_type_spatial_cross_cor
+- meringue.get_inter_cell_type_weight

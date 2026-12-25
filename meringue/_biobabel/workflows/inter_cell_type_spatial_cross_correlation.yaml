@@ -1,0 +1,92 @@
+id: meringue.inter_cell_type_spatial_cross_correlation
+title: Inter-cell-type spatial cross-correlation
+description: Restrict a spatial graph to cross-cell-type edges, compare ordinary and masked SCC summaries, run a
+  permutation test, and plot gene A against neighboring gene B expression.
+task_tags:
+- spatial-cross-correlation
+- cell-types
+- permutation-test
+when_to_use:
+- Use when the scientific question concerns coordinated expression across two cell types.
+when_not_to_use:
+- Use spatial_cross_correlation_permutation for unstratified gene pairs.
+inputs:
+- name: positions
+  kind: pandas.DataFrame
+  description: Cells-by-2D-or-3D coordinates for graph construction.
+  requirements:
+  - row identifiers match expression vectors
+- name: expression_a
+  kind: pandas.Series
+  description: Named expression vector for gene A.
+  requirements:
+  - named by cell
+  - covers graph cells
+- name: expression_b
+  kind: pandas.Series
+  description: Expression vector for gene B in adjacency order.
+  requirements:
+  - same length and cell order as the graph
+- name: group_a
+  kind: sequence[str]
+  description: Cell identifiers belonging to cell type A.
+  requirements:
+  - unique identifiers present in positions
+- name: group_b
+  kind: sequence[str]
+  description: Cell identifiers belonging to cell type B.
+  requirements:
+  - unique identifiers present in positions
+steps:
+- symbol: meringue.get_spatial_neighbors
+  purpose: Define the initial spatial neighborhood.
+  args:
+    pos: $inputs.positions
+    verbose: false
+- symbol: meringue.get_inter_cell_type_weight
+  purpose: Retain only edges crossing the two cell-type groups.
+  args:
+    cct: $inputs.group_a
+    nct: $inputs.group_b
+    weight: $steps.meringue.get_spatial_neighbors.output
+    plot: false
+- symbol: meringue.spatial_cross_cor
+  purpose: Measure SCC on the cross-group graph.
+  args:
+    x: $inputs.expression_a
+    y: $inputs.expression_b
+    weight: $steps.meringue.get_inter_cell_type_weight.output
+- symbol: meringue.inter_cell_type_spatial_cross_cor
+  purpose: Measure SCC after explicit nonparticipating-cell masking.
+  args:
+    gexp_a: $inputs.expression_a
+    gexp_b: $inputs.expression_b
+    group_a: $inputs.group_a
+    group_b: $inputs.group_b
+    weight: $steps.meringue.get_inter_cell_type_weight.output
+- symbol: meringue.spatial_cross_cor_test
+  purpose: Test cross-group SCC with random-label permutations.
+  args:
+    x: $inputs.expression_a
+    y: $inputs.expression_b
+    w: $steps.meringue.get_inter_cell_type_weight.output
+    n: 99
+    ncores: 1
+    plot: false
+- symbol: meringue.plot_inter_cell_type_spatial_cross_cor
+  purpose: Plot gene A in group A against mean neighboring gene B.
+  args:
+    gexp_a: $inputs.expression_a
+    gexp_b: $inputs.expression_b
+    group_a: $inputs.group_a
+    group_b: $inputs.group_b
+    weight: $steps.meringue.get_inter_cell_type_weight.output
+    show: false
+templates:
+- meringue.inter_cell_type_spatial_cross_correlation
+outputs:
+- result.spatial_weights
+- result.spatial_cross_cor
+- result.inter_cell_type_spatial_cross_cor
+- result.spatial_cross_cor_pvalue
+- result.inter_cell_type_plot_axes

@@ -1,0 +1,40 @@
+id: meringue.get_knn
+import_path: meringue.get_knn
+kind: function
+signature: 'get_knn(pos: pd.DataFrame, k: int) -> pd.DataFrame'
+purpose: Find k directed spatial neighbors per cell, excluding the first ANN hit.
+description: Find directed spatial neighbors with ANN after dropping its first hit. k is the number of retained
+  neighbors and the search requests k+1; k=0 returns an all-zero graph while k=1 preserves the upstream dimension
+  error.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Cell-by-coordinate matrix with unique cell identifiers as its index.
+- name: k
+  type: int
+  required: true
+  default: null
+  description: int Number of neighbors after dropping ANN's first column.  ANN searches for ``k + 1`` points.  Zero
+    returns an all-zero matrix; one raises the upstream matrix-subscript error.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Integer pandas.DataFrame adjacency in full pos row and column order.
+requires: []
+writes:
+- result.spatial_weights
+examples:
+- meringue.get_knn(pos, k=3)
+failure_fixes:
+- when: ValueError reports incorrect number of dimensions for k=1
+  suggest:
+  - use k=0 or k>=2
+  explanation: Dropping the first ANN column leaves R’s one-column matrix-subscript error.
+- when: ValueError reports too many nearest neighbours
+  suggest:
+  - choose k + 1 <= number of cells
+  explanation: ANN searches k+1 points even though only k are returned.
+related:
+- meringue.get_mnn
+- meringue.get_bnn
+- meringue.get_spatial_neighbors

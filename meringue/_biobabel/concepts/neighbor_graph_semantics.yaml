@@ -1,0 +1,31 @@
+id: meringue.neighbor_graph_semantics
+name: Spatial graph semantics and construction boundaries
+description: MERINGUE represents spatial relationships as dense named adjacency matrices, but Delaunay, kNN, mutual-neighbor,
+  background-neighbor, and cross-layer constructors encode different edge rules and upstream edge cases.
+category: graph-model
+invariants:
+- Treat positive adjacency entries as edges and preserve cell labels on both axes.
+- Use get_spatial_neighbors for 2D or 3D Delaunay graphs and get_knn for directed ANN neighborhoods.
+- Remember that get_knn drops ANN's first hit, searches k + 1 points, and preserves the k=1 error.
+- Use get_cross_layer_neighbors only for consecutive tissue sections with matching coordinate dimensionality.
+- Use get_inter_cell_type_weight when within-group edges must be removed while retaining cross-group weights and
+  missing values.
+mental_model: 'For R users:
+
+  These constructors retain RANN, geometry, and igraph edge conventions rather than normalizing every graph to an
+  undirected simple graph.
+
+
+  For Python users:
+
+  Choose the constructor by the scientific neighborhood definition, then pass its returned DataFrame unchanged to
+  Moran, LISA, SCC, clustering, or plotting.
+
+
+  General:
+
+  Neighbor choice changes the null model and every downstream spatial result; parameter variants are not interchangeable
+  graph semantics.'
+related_concepts:
+- meringue.identifier_alignment
+- meringue.spatial_pattern_selection

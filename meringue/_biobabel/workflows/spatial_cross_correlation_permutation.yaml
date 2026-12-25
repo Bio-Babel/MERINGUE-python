@@ -1,0 +1,55 @@
+id: meringue.spatial_cross_correlation_permutation
+title: Spatial cross-correlation with a permutation null
+description: Build a spatial graph, estimate scalar SCC for two genes, and test it against deterministic random-label
+  permutations of the first expression vector.
+task_tags:
+- spatial-cross-correlation
+- permutation-test
+when_to_use:
+- Use for a pair of genes on one spatial graph when a randomization p-value is needed.
+when_not_to_use:
+- Use spatial_cross_cor_tor_test when toroidal coordinate shifts are the desired null.
+inputs:
+- name: positions
+  kind: pandas.DataFrame
+  description: Cells-by-2D-or-3D coordinates for graph construction.
+  requirements:
+  - row identifiers match expression vectors
+- name: expression_a
+  kind: pandas.Series
+  description: Named expression vector for gene A.
+  requirements:
+  - named by cell
+  - covers graph cells
+- name: expression_b
+  kind: pandas.Series
+  description: Expression vector for gene B in the same cell order or with matching names.
+  requirements:
+  - same length as expression_a
+steps:
+- symbol: meringue.get_spatial_neighbors
+  purpose: Define the spatial neighborhood for SCC.
+  args:
+    pos: $inputs.positions
+    verbose: false
+- symbol: meringue.spatial_cross_cor
+  purpose: Estimate observed spatial cross-correlation.
+  args:
+    x: $inputs.expression_a
+    y: $inputs.expression_b
+    weight: $steps.meringue.get_spatial_neighbors.output
+- symbol: meringue.spatial_cross_cor_test
+  purpose: Compute the two-sided random-label permutation p-value.
+  args:
+    x: $inputs.expression_a
+    y: $inputs.expression_b
+    w: $steps.meringue.get_spatial_neighbors.output
+    n: 99
+    ncores: 1
+    plot: false
+templates:
+- meringue.spatial_cross_correlation_permutation
+outputs:
+- result.spatial_weights
+- result.spatial_cross_cor
+- result.spatial_cross_cor_pvalue
