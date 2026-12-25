@@ -1,0 +1,64 @@
+id: meringue.get_clusters
+import_path: meringue.get_clusters
+kind: function
+signature: 'get_clusters( pcs: pd.DataFrame, k: int, *, method: ClusteringMethod = _louvain, weight: bool = False,
+  verbose: bool = False, details: bool = False, ) -> pd.Series | dict[str, Any]'
+purpose: Cluster cells using an ANN nearest-neighbor graph in PC space.
+description: Cluster cells using an ANN nearest-neighbor graph in PC space and multilevel Louvain by default. k
+  includes each cell itself; details=True returns com, mod, and g but preserves the upstream requirement that verbose=True
+  compute mod.
+parameters:
+- name: pcs
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Cell-by-principal-component numeric matrix.  Row identifiers label the returned
+    communities.
+- name: k
+  type: int
+  required: true
+  default: null
+  description: int Number of ANN neighbors, including each cell itself.
+- name: method
+  type: ClusteringMethod
+  required: false
+  default: _louvain
+  description: callable, optional Function accepting a python-igraph graph and returning a communities object or
+    a membership sequence.  Defaults to multilevel Louvain.
+- name: weight
+  type: bool
+  required: false
+  default: false
+  description: 'bool, default: False Weight each input edge by ``1 / (1 + distance)``.  Otherwise edges enter the
+    graph with weight one; reciprocal edges are summed.'
+- name: verbose
+  type: bool
+  required: false
+  default: false
+  description: 'bool, default: False Print progress and compute modularity.'
+- name: details
+  type: bool
+  required: false
+  default: false
+  description: 'bool, default: False Return ``{''com'': com, ''mod'': mod, ''g'': g}`` instead of only ``com``.
+    Upstream requires ``verbose=True`` in this mode because otherwise ``mod`` is undefined.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Categorical pandas.Series of community labels in PC row order, or dict with com, mod, and g when details=True.
+requires: []
+writes:
+- result.clusters
+examples:
+- meringue.get_clusters(pcs, k=30, weight=True, verbose=False)
+failure_fixes:
+- when: RuntimeError says object mod was not found
+  suggest:
+  - set verbose=True when details=True
+  explanation: Modularity is only computed inside the verbose branch.
+- when: ValueError reports too many nearest neighbours
+  suggest:
+  - choose 1 <= k <= number of cells
+  explanation: ANN searches for exactly k points and k includes self.
+related:
+- meringue.get_spatially_informed_clusters
+- meringue.get_differential_genes
+- meringue.plot_embedding

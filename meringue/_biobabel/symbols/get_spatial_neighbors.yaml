@@ -1,0 +1,50 @@
+id: meringue.get_spatial_neighbors
+import_path: meringue.get_spatial_neighbors
+kind: function
+signature: 'get_spatial_neighbors(pos: pd.DataFrame, filter_dist: float | None = None, binary: bool = True, verbose:
+  bool = False) -> pd.DataFrame'
+purpose: Build a dense Delaunay adjacency matrix in two or three dimensions.
+description: Build a dense symmetric Delaunay adjacency from two- or three-dimensional coordinates. Duplicate rows
+  receive the upstream one-time 1e-6 shift; filter_dist removes edges strictly farther than the cutoff and binary=True
+  binarizes positive weights.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cells × 2/3 positions. Duplicate rows receive R's one-time 1e-6 shift.
+- name: filter_dist
+  type: float | None
+  required: false
+  default: null
+  description: float | None Remove edges strictly farther than this distance.
+- name: binary
+  type: bool
+  required: false
+  default: true
+  description: bool Binarize positive edge weights.
+- name: verbose
+  type: bool
+  required: false
+  default: false
+  description: bool Print progress messages.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.DataFrame cells × cells of edge distances or binary edges, indexed and columned by position identifiers.
+requires: []
+writes:
+- result.spatial_weights
+examples:
+- meringue.get_spatial_neighbors(pos, filter_dist=2.5, verbose=False)
+failure_fixes:
+- when: ValueError requires two or three coordinate columns
+  suggest:
+  - select exactly the x/y or x/y/z coordinate columns
+  explanation: The Delaunay implementation supports only 2D and 3D position matrices.
+- when: QhullError occurs for degenerate coordinates
+  suggest:
+  - remove duplicate/collinear points or use a nearest-neighbor graph instead
+  explanation: Delaunay requires a nondegenerate spatial configuration even though exact duplicate rows are shifted.
+related:
+- meringue.get_knn
+- meringue.get_spatial_patterns
+- meringue.plot_network

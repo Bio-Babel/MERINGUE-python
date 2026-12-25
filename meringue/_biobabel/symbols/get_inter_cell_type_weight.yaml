@@ -1,0 +1,62 @@
+id: meringue.get_inter_cell_type_weight
+import_path: meringue.get_inter_cell_type_weight
+kind: function
+signature: 'get_inter_cell_type_weight( cct: Sequence[Any], nct: Sequence[Any], weight: pd.DataFrame, pos: pd.DataFrame
+  | None = None, plot: bool = False, **plot_kwargs: Any, ) -> pd.DataFrame'
+purpose: Subset adjacency to two groups and remove within-group relationships.
+description: Subset a named adjacency to cct followed by nct and zero both within-group blocks, including NA entries.
+  Cross-group missing values are retained; pos is read only when plot=True and is therefore not a hard precondition.
+parameters:
+- name: cct
+  type: Sequence[Any]
+  required: true
+  default: null
+  description: sequence of cell identifiers First cell group, placed first in the result.
+- name: nct
+  type: Sequence[Any]
+  required: true
+  default: null
+  description: sequence of cell identifiers Second cell group, placed after ``cct``.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Named dense adjacency matrix.  Missing names raise an indexing error; missing values
+    in cross-group entries are retained.
+- name: pos
+  type: pd.DataFrame | None
+  required: false
+  default: null
+  description: pandas.DataFrame, optional Positions used only by the plot branch.
+- name: plot
+  type: bool
+  required: false
+  default: false
+  description: 'bool, default: False Draw the filtered network with :func:`meringue.plotting.plot_network`, then
+    overlay green first-group and blue second-group points.'
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Any Additional keyword arguments forwarded to ``plot_network``.
+mutates: execution_class=pure_function_or_builder; no in-place mutation of weight; plot=True draws on a supplied
+  or new Axes; returns_kind=new_object
+returns: pandas.DataFrame adjacency ordered by cct then nct, with only cross-group entries retained.
+requires:
+- result.spatial_weights
+writes:
+- result.spatial_weights
+examples:
+- meringue.get_inter_cell_type_weight(group_a, group_b, weight, plot=False)
+failure_fixes:
+- when: KeyError reports subscript out of bounds
+  suggest:
+  - ensure every group identifier occurs exactly once in weight rows and columns
+  explanation: Subsetting uses label lookup and rejects duplicate-label expansion.
+- when: ValueError says positions are required
+  suggest:
+  - pass pos when plot=True
+  explanation: pos is optional for numerical filtering but required for the plot overlay.
+related:
+- meringue.inter_cell_type_spatial_cross_cor
+- meringue.plot_network

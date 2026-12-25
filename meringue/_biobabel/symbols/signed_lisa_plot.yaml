@@ -1,0 +1,64 @@
+id: meringue.signed_lisa_plot
+import_path: meringue.signed_lisa_plot
+kind: function
+signature: 'signed_lisa_plot( gexp: pd.Series, pos: pd.DataFrame, weight: pd.DataFrame, zlim: tuple[float, float]
+  = (-2, 2), *, ax: Any = None, show: bool = True, **plot_kwargs: Any, ) -> Any'
+purpose: Plot signed local Moran scores over a spatial embedding.
+description: Plot signed local Moran scores over spatial coordinates. Observed LISA values are taken in weight order,
+  combined with one sign computed from clipped expression-order values, then passed to plot_embedding as a numeric
+  gradient.
+parameters:
+- name: gexp
+  type: pd.Series
+  required: true
+  default: null
+  description: pd.Series Named feature values.
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell coordinates.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell adjacency matrix.
+- name: zlim
+  type: tuple[float, float]
+  required: false
+  default:
+  - -2
+  - 2
+  description: tuple of float Clipping range for scaled expression before taking its sign.
+- name: ax
+  type: Any
+  required: false
+  default: null
+  description: matplotlib.axes.Axes, optional Existing axes.
+- name: show
+  type: bool
+  required: false
+  default: true
+  description: bool Call pyplot.show before returning. **plot_kwargs Options forwarded to :func:`plot_embedding`.
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Options forwarded to plot_embedding.
+mutates: execution_class=builder; mutates ax when supplied, otherwise creates a new Axes; returns_kind=new_or_existing_axes
+returns: matplotlib.axes.Axes containing the signed-LISA spatial embedding.
+requires:
+- result.spatial_weights
+writes:
+- result.signed_lisa_axes
+examples:
+- meringue.signed_lisa_plot(gexp, pos, weight, show=False)
+failure_fixes:
+- when: Colors appear assigned to the wrong cells after reordering
+  suggest:
+  - keep gexp in the intended expression order and inspect weight order separately
+  explanation: The upstream quirk combines weight-order observations with expression-order signs before plotting.
+related:
+- meringue.signed_lisa
+- meringue.lisa_test
+- meringue.plot_embedding

@@ -1,0 +1,66 @@
+id: meringue.spatial_cross_cor_test
+import_path: meringue.spatial_cross_cor_test
+kind: function
+signature: 'spatial_cross_cor_test(x: VectorLike, y: VectorLike, w: pd.DataFrame, n: int = 1000, ncores: int = 1,
+  plot: bool = False, **plot_kwargs: object) -> float'
+purpose: Test SCC with R-seeded random-label permutations.
+description: Test SCC with deterministic R-seeded random-label permutations of x. Each iteration resets its seed,
+  so ncores is validated for API parity but does not change the stream; x must be named.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Named expression vectors.
+- name: y
+  type: VectorLike
+  required: true
+  default: null
+  description: Named expression vector for the second gene.
+- name: w
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+- name: n
+  type: int
+  required: false
+  default: 1000
+  description: int Number of permutations.
+- name: ncores
+  type: int
+  required: false
+  default: 1
+  description: int Retained for parity; per-iteration seeds are core-independent.
+- name: plot
+  type: bool
+  required: false
+  default: false
+  description: bool Whether to draw the null histogram.
+- name: plot_kwargs
+  type: object
+  required: false
+  default: null
+  description: object Histogram options.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object; plot=True may
+  create a null histogram
+returns: float two-sided permutation p-value including the observed statistic in the denominator.
+requires:
+- result.spatial_weights
+writes:
+- result.spatial_cross_cor_pvalue
+examples:
+- meringue.spatial_cross_cor_test(gexp_a, gexp_b, weight, n=99, ncores=1, plot=False)
+failure_fixes:
+- when: ValueError says x names are required
+  suggest:
+  - pass x as a named pandas Series
+  explanation: Permuted values are reattached to the original x names for every SCC call.
+- when: TypeError reports duplicate histogram breaks
+  suggest:
+  - do not pass breaks in plot_kwargs
+  explanation: The implementation supplies its own breaks and rejects a duplicate keyword.
+related:
+- meringue.spatial_cross_cor
+- meringue.moran_permutation_test
+- meringue.spatial_cross_cor_tor_test

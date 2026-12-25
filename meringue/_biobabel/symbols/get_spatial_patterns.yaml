@@ -1,0 +1,52 @@
+id: meringue.get_spatial_patterns
+import_path: meringue.get_spatial_patterns
+kind: function
+signature: 'get_spatial_patterns(mat: MatrixLike, weight: pd.DataFrame, alternative: Alternative = "greater", verbose:
+  bool = True) -> pd.DataFrame'
+purpose: Calculate native Moran moments, p-values, and BH values per gene.
+description: Calculate global Moran moments for every gene against a named spatial graph. Expression columns are
+  strictly aligned to adjacency names, p-values use the selected normal-tail alternative, and p.adj is Benjamini–Hochberg
+  adjusted across genes.
+parameters:
+- name: mat
+  type: MatrixLike
+  required: true
+  default: null
+  description: pd.DataFrame | np.ndarray Genes × cells matrix with cell column names.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square cells × cells adjacency.
+- name: alternative
+  type: Alternative
+  required: false
+  default: greater
+  description: '{''two.sided'', ''less'', ''greater''} Alternative hypothesis.'
+- name: verbose
+  type: bool
+  required: false
+  default: true
+  description: bool Print progress.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.DataFrame indexed by gene with observed, expected, sd, p.value, and p.adj columns.
+requires:
+- result.spatial_weights
+writes:
+- result.spatial_patterns
+examples:
+- meringue.get_spatial_patterns(normalized, weight, verbose=False)
+failure_fixes:
+- when: ValueError says feature and adjacency names do not agree
+  suggest:
+  - give expression columns and adjacency rows the same unique cell identifiers
+  explanation: RangeIndex expression columns are rejected and every adjacency name must occur in the expression
+    matrix.
+- when: ValueError says weight must be square or match observations
+  suggest:
+  - supply one named cells-by-cells adjacency for the expression columns
+  explanation: The graph dimensions are validated before the native kernel runs.
+related:
+- meringue.filter_spatial_patterns
+- meringue.moran_test
+- meringue.get_spatial_neighbors

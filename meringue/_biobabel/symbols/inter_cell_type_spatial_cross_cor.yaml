@@ -1,0 +1,55 @@
+id: meringue.inter_cell_type_spatial_cross_cor
+import_path: meringue.inter_cell_type_spatial_cross_cor
+kind: function
+signature: 'inter_cell_type_spatial_cross_cor(gexp_a: VectorLike, gexp_b: VectorLike, group_a: pd.Series | list[str]
+  | np.ndarray, group_b: pd.Series | list[str] | np.ndarray, weight: pd.DataFrame) -> float'
+purpose: Compute SCC after masking nonparticipating cell types with missing values.
+description: Compute SCC after masking gene A outside group B and gene B outside group A. The masked vectors remain
+  in their original positional order; this function deliberately does not realign them to weight names.
+parameters:
+- name: gexp_a
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Expression vectors for genes A and B.
+- name: gexp_b
+  type: VectorLike
+  required: true
+  default: null
+  description: Expression vector for gene B.
+- name: group_a
+  type: pd.Series | list[str] | np.ndarray
+  required: true
+  default: null
+  description: pd.Series | list[str] | np.ndarray Cell identifiers in the two groups.
+- name: group_b
+  type: pd.Series | list[str] | np.ndarray
+  required: true
+  default: null
+  description: Cell identifiers in the second group.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: float inter-cell-type SCC using scalar na.rm=TRUE semantics.
+requires:
+- result.spatial_weights
+writes:
+- result.inter_cell_type_spatial_cross_cor
+examples:
+- meringue.inter_cell_type_spatial_cross_cor(gexp_a, gexp_b, group_a, group_b, weight)
+failure_fixes:
+- when: Results differ from spatial_cross_cor on the same named data
+  suggest:
+  - keep expression vectors in adjacency row order
+  explanation: This function preserves positional order after masking instead of applying name realignment.
+- when: Integer group values select unexpected cells
+  suggest:
+  - pass cell-name strings for name-based groups
+  explanation: Integer group subscripts are positional one-based R indices, including negative exclusions.
+related:
+- meringue.spatial_cross_cor
+- meringue.get_inter_cell_type_weight
+- meringue.plot_inter_cell_type_spatial_cross_cor

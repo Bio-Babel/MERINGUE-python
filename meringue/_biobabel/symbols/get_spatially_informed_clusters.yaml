@@ -1,0 +1,79 @@
+id: meringue.get_spatially_informed_clusters
+import_path: meringue.get_spatially_informed_clusters
+kind: function
+signature: 'get_spatially_informed_clusters( pcs: pd.DataFrame, w: pd.DataFrame, k: int, *, alpha: float = 1, beta:
+  float = 1, method: ClusteringMethod = _louvain, verbose: bool = False, details: bool = False, ) -> pd.Series |
+  dict[str, Any]'
+purpose: Cluster PC-space neighbors using shortest spatial-path edge weights.
+description: Cluster PC-space neighbors while weighting each edge by shortest-path distance through a named spatial
+  graph. Spatial positive integer entries define directed edge counts rather than magnitude weights; disconnected
+  vertices have infinite distance.
+parameters:
+- name: pcs
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Cell-by-principal-component numeric matrix.
+- name: w
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Named dense spatial adjacency.  As in ``igraph``'s R constructor, positive integer-valued
+    entries are directed edge counts, fractional values below one create no edge, and no magnitude weight is retained.
+    Disconnected vertices have infinite distance.
+- name: k
+  type: int
+  required: true
+  default: null
+  description: int Number of ANN neighbors, including self.
+- name: alpha
+  type: float
+  required: false
+  default: 1
+  description: 'float, default: 1 Pseudocount added to spatial distance in ``1 / (alpha + distance)``.'
+- name: beta
+  type: float
+  required: false
+  default: 1
+  description: 'float, default: 1 Constant added to each transformed distance.'
+- name: method
+  type: ClusteringMethod
+  required: false
+  default: _louvain
+  description: callable, optional Community-detection function; defaults to multilevel Louvain.
+- name: verbose
+  type: bool
+  required: false
+  default: false
+  description: 'bool, default: False Print progress and compute modularity.'
+- name: details
+  type: bool
+  required: false
+  default: false
+  description: 'bool, default: False Return ``{''com'': com, ''mod'': mod, ''g'': g}``.  As upstream, this requires
+    ``verbose=True``.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Categorical pandas.Series in PC row order, or dict with com, mod, and g when details=True and verbose=True.
+requires:
+- result.spatial_weights
+writes:
+- result.spatial_clusters
+examples:
+- meringue.get_spatially_informed_clusters(pcs, weight, k=50, alpha=0, beta=0, verbose=False)
+failure_fixes:
+- when: ValueError reports invalid vertex names
+  suggest:
+  - ensure the adjacency covers every PC row identifier and uses matching labels
+  explanation: Spatial graph labels are resolved by name before distances are indexed.
+- when: ValueError reports adjacency NAs or negative edge counts
+  suggest:
+  - provide a complete nonnegative adjacency matrix
+  explanation: igraph rejects missing values and negative edge counts before clustering.
+- when: RuntimeError says object mod was not found
+  suggest:
+  - set verbose=True with details=True
+  explanation: As in get_clusters, modularity is computed only in verbose mode.
+related:
+- meringue.get_clusters
+- meringue.get_spatial_neighbors
+- meringue.plot_embedding

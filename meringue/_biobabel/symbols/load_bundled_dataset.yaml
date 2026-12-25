@@ -1,0 +1,27 @@
+id: meringue.load_bundled_dataset
+import_path: meringue.load_bundled_dataset
+kind: function
+signature: 'load_bundled_dataset(name: str) -> dict[str, Any] | Any'
+purpose: Load a bundled schema-v1 dataset from package resources.
+description: Load a schema-v1 ZIP resource shipped inside the meringue package. The bundle decoder restores dictionaries,
+  DataFrames, sparse DataFrames, categorical Series, and saved identifiers.
+parameters:
+- name: name
+  type: str
+  required: true
+  default: null
+  description: str Bundle stem, such as ``'purkinje'`` or ``'reduced_datasets'``.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: dict[str, Any] or a single decoded Python-native object, depending on the bundle schema.
+requires: []
+writes:
+- result.dataset
+examples:
+- meringue.load_bundled_dataset("reduced_datasets")
+failure_fixes:
+- when: ValueError rejects the dataset name
+  suggest:
+  - pass a nonempty bundle stem without path separators or .zip
+  explanation: Loader names are resource stems, not filesystem paths.
+related:
+- meringue.load_staged_dataset

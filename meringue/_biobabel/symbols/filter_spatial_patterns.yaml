@@ -1,0 +1,75 @@
+id: meringue.filter_spatial_patterns
+import_path: meringue.filter_spatial_patterns
+kind: function
+signature: 'filter_spatial_patterns(mat: MatrixLike, results: pd.DataFrame, w: pd.DataFrame, adjust_pv: bool = True,
+  alpha: float = 0.05, min_percent_cells: float = 0.05, verbose: bool = True, details: bool = False) -> pd.Series
+  | pd.DataFrame'
+purpose: Filter spatial patterns by significance and LISA-supporting cell fraction.
+description: Filter get_spatial_patterns output by strict significance and the fraction of cells with significant
+  local Moran statistics. NaN LISA fractions are retained as missing selections; details=True returns selected rows
+  plus minPercentCells when any gene was initially significant.
+parameters:
+- name: mat
+  type: MatrixLike
+  required: true
+  default: null
+  description: pd.DataFrame | np.ndarray Genes × cells expression matrix.
+- name: results
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Output of :func:`get_spatial_patterns`.
+- name: w
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+- name: adjust_pv
+  type: bool
+  required: false
+  default: true
+  description: bool Use adjusted rather than raw p-values.
+- name: alpha
+  type: float
+  required: false
+  default: 0.05
+  description: float Strict significance cutoff.
+- name: min_percent_cells
+  type: float
+  required: false
+  default: 0.05
+  description: float Strict lower bound on significant LISA fraction.
+- name: verbose
+  type: bool
+  required: false
+  default: true
+  description: bool Print progress messages.
+- name: details
+  type: bool
+  required: false
+  default: false
+  description: bool Return selected rows with their LISA fractions.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.Series of selected gene names by default, or a pandas.DataFrame of selected pattern rows with minPercentCells
+  when details=True.
+requires:
+- result.spatial_patterns
+- result.spatial_weights
+writes:
+- result.filtered_spatial_patterns
+examples:
+- meringue.filter_spatial_patterns(normalized, patterns, weight, alpha=0.05, min_percent_cells=0.05, details=True,
+  verbose=False)
+failure_fixes:
+- when: ValueError says object lisa was not found
+  suggest:
+  - use a positive alpha or min_percent_cells, or keep details=False
+  explanation: With both thresholds nonpositive the upstream details branch reads an uncreated LISA object.
+- when: The details result has no minPercentCells column
+  suggest:
+  - check whether any gene passed the initial significance threshold
+  explanation: An empty details result intentionally omits the column, matching R data-frame subsetting.
+related:
+- meringue.get_spatial_patterns
+- meringue.lisa_test
+- meringue.spatial_cross_cor_matrix

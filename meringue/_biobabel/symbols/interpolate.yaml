@@ -1,0 +1,91 @@
+id: meringue.interpolate
+import_path: meringue.interpolate
+kind: function
+signature: 'interpolate( pos: pd.DataFrame, gexp: pd.Series | np.ndarray, scale: bool = True, trim: float = 0, zlim:
+  tuple[float, float] | None = None, fill: bool = True, bin_size: int = 100, col: Sequence[str] | None = None, plot:
+  bool = True, *, ax: Any = None, show: bool = True, **plot_kwargs: Any, ) -> dict[str, Any]'
+purpose: Interpolate a spatial feature and optionally render its grid.
+description: Interpolate one spatial feature onto a regular grid with optional scaling, winsorization, clipping,
+  and zero-fill of unobserved cells. plot=True additionally renders the returned grid on a supplied or new Axes.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell coordinates in the first two columns.
+- name: gexp
+  type: pd.Series | np.ndarray
+  required: true
+  default: null
+  description: pd.Series or np.ndarray Named feature values, optionally covering only a subset of cells.
+- name: scale
+  type: bool
+  required: false
+  default: true
+  description: bool Center and sample-standard-deviation scale values before clipping.
+- name: trim
+  type: float
+  required: false
+  default: 0
+  description: float Quantile winsorization threshold in [0, 0.5].
+- name: zlim
+  type: tuple[float, float] | None
+  required: false
+  default: null
+  description: tuple of float, optional Clipping range; defaults to the unscaled feature range.
+- name: fill
+  type: bool
+  required: false
+  default: true
+  description: bool Fill unobserved cells with zero instead of removing them.
+- name: bin_size
+  type: int
+  required: false
+  default: 100
+  description: int Number of grid bins per axis.
+- name: col
+  type: Sequence[str] | None
+  required: false
+  default: null
+  description: sequence of str, optional Blue-white-red palette by default.
+- name: plot
+  type: bool
+  required: false
+  default: true
+  description: bool Render the grid as an image.
+- name: ax
+  type: Any
+  required: false
+  default: null
+  description: matplotlib.axes.Axes, optional Existing axes.
+- name: show
+  type: bool
+  required: false
+  default: true
+  description: bool Call pyplot.show before returning. **plot_kwargs Additional Matplotlib imshow options; ``main``
+    maps to ``title``.
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Additional Matplotlib imshow options; main maps to title.
+mutates: execution_class=pure_function_or_builder; no in-place mutation of input data; plot=True draws on a supplied
+  or new Axes; returns_kind=new_object
+returns: dict with x and y grid axes and z, a DataFrame whose rows are x bins and columns are y bins.
+requires: []
+writes:
+- result.interpolation
+examples:
+- meringue.interpolate(pos, gexp, plot=False, bin_size=20)
+failure_fixes:
+- when: QhullError occurs during interpolation
+  suggest:
+  - use nondegenerate, non-cocircular coordinates
+  explanation: SciPy griddata replaces akrima and can differ on degenerate triangulations.
+- when: ValueError reports an invalid trim
+  suggest:
+  - use a scalar trim in [0, 0.5]
+  explanation: The interpolation path winsorizes with the same quantile constraints as winsorize.
+related:
+- meringue.group_sig_spatial_patterns
+- meringue.winsorize

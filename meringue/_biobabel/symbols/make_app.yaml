@@ -1,0 +1,85 @@
+id: meringue.make_app
+import_path: meringue.make_app
+kind: function
+signature: 'make_app( pos: pd.DataFrame, gexp: pd.DataFrame, results: pd.DataFrame, title: str, description: str
+  | None = None, pal: Sequence[str] | None = None, scale: bool = True, zlim: tuple[float, float] = (-1.5, 1.5),
+  **plot_kwargs: Any, ) -> Any'
+purpose: Construct, but do not start, a Python Shiny result-exploration app.
+description: Construct a Python Shiny result explorer without starting a server. Expression is subset to results.index
+  and pos.index at construction; reactive plotting scales, clips, and colors the selected gene on demand.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell coordinates in the first two columns, with cell row names.
+- name: gexp
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Genes-by-cells expression matrix containing every result gene and position cell.
+- name: results
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Analysis table whose row names select genes from ``gexp``.
+- name: title
+  type: str
+  required: true
+  default: null
+  description: str Page and plot title.
+- name: description
+  type: str | None
+  required: false
+  default: null
+  description: str, optional Introductory page text.
+- name: pal
+  type: Sequence[str] | None
+  required: false
+  default: null
+  description: sequence of str, optional Expression color ramp; defaults to blue-grey-red.
+- name: scale
+  type: bool
+  required: false
+  default: true
+  description: bool Center and sample-standard-deviation scale each selected gene.
+- name: zlim
+  type: tuple[float, float]
+  required: false
+  default:
+  - -1.5
+  - 1.5
+  description: tuple of float Lower and upper clipping limits. **plot_kwargs Additional Matplotlib scatter options;
+    ``cex`` sets marker size. As in R, ``main`` is accepted during construction but conflicts with the inner plot's
+    selected-gene title when the reactive plot renders.
+- name: plot_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Additional Matplotlib scatter options; cex sets marker size and main conflicts at render time.
+mutates: execution_class=builder; creates a new Shiny App and private inspection state; does not start a server
+  or mutate input data; returns_kind=new_object
+returns: shiny.App with a selectable results table and reactive spatial plot; private _meringue helpers support
+  embedding and tests.
+requires:
+- result.analysis_results
+writes:
+- result.shiny_app
+examples:
+- meringue.make_app(pos, expression, results, title="Spatial results")
+failure_fixes:
+- when: ImportError requests Shiny or plotting support
+  suggest:
+  - install the app extra and matplotlib
+  explanation: Both optional dependencies are imported lazily during app construction.
+- when: KeyError occurs during expression subsetting
+  suggest:
+  - include every result gene and position cell in gexp
+  explanation: The constructor selects results.index by pos.index before any UI interaction.
+- when: TypeError reports a duplicate main argument at render time
+  suggest:
+  - omit main from plot_kwargs
+  explanation: The selected-gene title is supplied by the inner plot, so the conflict is deferred until rendering.
+related:
+- meringue.get_spatial_patterns
+- meringue.plot_embedding

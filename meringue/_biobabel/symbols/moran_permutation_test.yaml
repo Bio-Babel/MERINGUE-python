@@ -1,0 +1,71 @@
+id: meringue.moran_permutation_test
+import_path: meringue.moran_permutation_test
+kind: function
+signature: 'moran_permutation_test(z: VectorLike, w: pd.DataFrame, alternative: Alternative = "greater", n: int
+  = 10000, seed: int = 0, ncores: int = 1, plot: bool = False, **plot_kwargs: object) -> pd.Series'
+purpose: Test Moran's I against R-seeded replacement permutations.
+description: Compare observed Moran’s I with R-seeded replacement permutations. The public implementation executes
+  sequentially regardless of ncores, and z must be a named Series so permuted values can be reattached to adjacency
+  names.
+parameters:
+- name: z
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Feature vector.
+- name: w
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+- name: alternative
+  type: Alternative
+  required: false
+  default: greater
+  description: '{''two.sided'', ''less'', ''greater''} Alternative hypothesis.'
+- name: n
+  type: int
+  required: false
+  default: 10000
+  description: int Number of permutations.
+- name: seed
+  type: int
+  required: false
+  default: 0
+  description: int R-compatible seed.
+- name: ncores
+  type: int
+  required: false
+  default: 1
+  description: int Retained for API parity; sequential execution preserves the exact stream.
+- name: plot
+  type: bool
+  required: false
+  default: false
+  description: bool Whether to draw the null histogram.
+- name: plot_kwargs
+  type: object
+  required: false
+  default: null
+  description: object Additional histogram options.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object; plot=True may
+  create a null histogram
+returns: pandas.Series with observed, expected, sd, p.value, and N.
+requires:
+- result.spatial_weights
+writes:
+- result.moran_permutation_test
+examples:
+- meringue.moran_permutation_test(gexp, weight, n=99, seed=0, ncores=1, plot=False)
+failure_fixes:
+- when: ValueError says feature and adjacency names do not agree
+  suggest:
+  - convert z to a named pandas Series indexed by cell
+  explanation: Unlike some lower-level helpers, the permutation wrapper requires reusable value names.
+- when: ValueError reports invalid N or mc.cores
+  suggest:
+  - use n >= 0 and ncores >= 1
+  explanation: Both parameters are validated before permutations begin.
+related:
+- meringue.moran_test
+- meringue.spatial_cross_cor_test

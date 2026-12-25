@@ -1,0 +1,27 @@
+id: meringue.load_staged_dataset
+import_path: meringue.load_staged_dataset
+kind: function
+signature: 'load_staged_dataset(name: str) -> dict[str, Any] | Any'
+purpose: Load a remote dataset through the generated three-tier resolver.
+description: Load a tutorial/reference bundle through the local-staging, cache, then registry resolver. Registry
+  assets download from Zenodo record 25498370 on first use; resolution never infers a dataset schema from the name.
+parameters:
+- name: name
+  type: str
+  required: true
+  default: null
+  description: str Bundle stem declared in ``data_assets.yaml``.
+mutates: execution_class=loader; no in-place mutation of input data; may populate the on-disk dataset cache; returns_kind=new_object
+returns: dict[str, Any] or a single decoded Python-native object reconstructed from the resolved schema-v1 bundle.
+requires: []
+writes:
+- result.dataset
+examples:
+- meringue.load_staged_dataset("simulation")
+failure_fixes:
+- when: URLError is raised because the machine cannot reach zenodo.org
+  suggest:
+  - download the registered ZIP from Zenodo record 25498370 elsewhere and place it in ~/.cache/MERINGUE-python/
+  explanation: The resolver uses local staging, then the cache, and only downloads when neither holds the file.
+related:
+- meringue.load_bundled_dataset

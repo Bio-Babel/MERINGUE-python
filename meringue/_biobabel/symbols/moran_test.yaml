@@ -1,0 +1,40 @@
+id: meringue.moran_test
+import_path: meringue.moran_test
+kind: function
+signature: 'moran_test(x: VectorLike, weight: pd.DataFrame, alternative: Alternative = "greater") -> pd.Series'
+purpose: Compute Moran's I using the native kernel and R wrapper semantics.
+description: Compute one gene’s global Moran’s I with the native kernel and R wrapper semantics. x is strictly aligned
+  by adjacency row names, and the returned p-value uses the requested normal-tail alternative.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Named feature values.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency matrix.
+- name: alternative
+  type: Alternative
+  required: false
+  default: greater
+  description: '{''two.sided'', ''less'', ''greater''} Alternative hypothesis.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.Series with observed, expected, sd, and p.value.
+requires:
+- result.spatial_weights
+writes:
+- result.moran_test
+examples:
+- meringue.moran_test(gexp, weight, alternative="greater")
+failure_fixes:
+- when: ValueError says feature and adjacency names do not agree
+  suggest:
+  - pass a named Series covering every adjacency row
+  explanation: Strict name alignment rejects unnamed vectors and missing cell identifiers.
+related:
+- meringue.get_spatial_patterns
+- meringue.moran_permutation_test
+- meringue.lisa_test

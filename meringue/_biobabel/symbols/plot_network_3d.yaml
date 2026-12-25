@@ -1,0 +1,65 @@
+id: meringue.plot_network_3d
+import_path: meringue.plot_network_3d
+kind: function
+signature: 'plot_network_3d( pos: pd.DataFrame, adj: pd.DataFrame, col: str | Sequence[str] = "black", line_col:
+  str = "grey", alpha: float = 0.5, line_power: float = 1, **scene_kwargs: Any, ) -> Any'
+purpose: Draw a three-dimensional directed network as a Plotly figure.
+description: Draw a three-dimensional directed network as a Plotly figure. The function validates coordinates with
+  a discarded Delaunay call, then creates one marker trace and one line trace for all positive directed entries.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Three-dimensional cell coordinates, named by cell.
+- name: adj
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Cell-by-cell adjacency weights.
+- name: col
+  type: str | Sequence[str]
+  required: false
+  default: black
+  description: str or sequence of str Node color (scalar or per point) and scalar edge color.
+- name: line_col
+  type: str
+  required: false
+  default: grey
+  description: Scalar edge color.
+- name: alpha
+  type: float
+  required: false
+  default: 0.5
+  description: float Edge opacity.
+- name: line_power
+  type: float
+  required: false
+  default: 1
+  description: float Constant Plotly line width, matching R's ``lwd=line.power`` quirk. **scene_kwargs Plotly layout
+    options. ``size`` is an alias for marker size.
+- name: scene_kwargs
+  type: Any
+  required: false
+  default: null
+  description: Plotly layout options; size aliases marker size.
+mutates: execution_class=builder; creates a new Plotly Figure without mutating input data; returns_kind=new_object
+returns: plotly.graph_objects.Figure with cells and edges scene traces.
+requires:
+- result.spatial_weights
+writes:
+- result.network_figure
+examples:
+- meringue.plot_network_3d(pos_3d, weight_3d, size=2)
+failure_fixes:
+- when: ImportError requests Plotly
+  suggest:
+  - install the plot3d extra
+  explanation: Plotly is imported lazily only by this function.
+- when: ValueError requires three coordinate columns
+  suggest:
+  - supply x, y, and z position columns
+  explanation: The discarded Delaunay validation and scene traces both require 3D coordinates.
+related:
+- meringue.plot_network
+- meringue.get_spatial_neighbors

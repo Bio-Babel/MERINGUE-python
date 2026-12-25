@@ -1,0 +1,59 @@
+id: meringue.normalize_counts
+import_path: meringue.normalize_counts
+kind: function
+signature: 'normalize_counts( counts: CountsInput, norm_factor: object = None, depth_scale: float = 1e6, pseudo:
+  float = 1, log: bool = True, verbose: bool = True, ) -> pd.DataFrame'
+purpose: Normalize genes-by-cells counts to (log) counts per depth unit.
+description: Normalize genes-by-cells counts to counts per depth unit, optionally log10-transformed. Division occurs
+  after dense materialization so zero depths retain R IEEE infinity/NaN behavior; scalar and vector factors recycle
+  in R column-major order.
+parameters:
+- name: counts
+  type: CountsInput
+  required: true
+  default: null
+  description: Genes-by-cells counts as a DataFrame or SciPy sparse matrix.
+- name: norm_factor
+  type: object
+  required: false
+  default: null
+  description: Cell depths; None uses column sums, matrices must be cells-by-genes, and vectors recycle in R column-major
+    order.
+- name: depth_scale
+  type: float
+  required: false
+  default: 1000000.0
+  description: Multiplicative depth scale, normally one million.
+- name: pseudo
+  type: float
+  required: false
+  default: 1
+  description: Pseudocount added before log10; unused when log=False.
+- name: log
+  type: bool
+  required: false
+  default: true
+  description: Apply the base-10 logarithm when true.
+- name: verbose
+  type: bool
+  required: false
+  default: true
+  description: Emit progress messages through logging.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Dense pandas.DataFrame with the input gene and cell order; default values are log10(CPM + 1).
+requires: []
+writes:
+- result.normalized_counts
+examples:
+- meringue.normalize_counts(clean, log=False, verbose=False)
+failure_fixes:
+- when: ValueError reports non-conformable arrays for norm_factor
+  suggest:
+  - pass a scalar, a recycling vector, or a cells-by-genes matrix
+  explanation: Two-dimensional factors are used directly and must already match the transposed cells-by-genes shape.
+- when: An empty factor unexpectedly returns a 0 x 0 frame
+  suggest:
+  - pass None to use column sums
+  explanation: Empty operands intentionally reproduce R numeric(0) behavior.
+related:
+- meringue.clean_counts

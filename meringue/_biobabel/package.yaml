@@ -1,0 +1,72 @@
+schema_version: 1
+repo: https://github.com/Bio-Babel/MERINGUE-python
+distribution: meringue-python
+import_name: meringue
+display_name: MERINGUE-python
+contract_class: analysis
+tier: 3
+maturity: beta
+foundation: []
+r_package:
+  package: MERINGUE
+  repo: https://github.com/JEFworks-Lab/MERINGUE
+  version_or_commit: 1.0 (c0d28fe)
+  fidelity: full
+
+templates:
+  - id: meringue.spatial_autocorrelation
+    path: templates/spatial_autocorrelation.py
+    task_tags: [spatial-transcriptomics, quality-control, morans-i, lisa]
+    description: >-
+      Filter and normalize genes-by-cells counts, build a spatial graph, and
+      retain genes supported by global Moran significance and local LISA evidence.
+    code_template: ''
+  - id: meringue.cross_layer_spatial_autocorrelation
+    path: templates/cross_layer_spatial_autocorrelation.py
+    task_tags: [spatial-transcriptomics, cross-layer, morans-i, lisa]
+    description: >-
+      Analyze multiple tissue sections jointly with consecutive-layer mutual
+      neighbors, global Moran tests, and LISA-supported gene filtering.
+    code_template: ''
+  - id: meringue.spatial_pattern_grouping
+    path: templates/spatial_pattern_grouping.py
+    task_tags: [spatial-transcriptomics, spatial-cross-correlation, clustering]
+    description: >-
+      Summarize selected genes with a spatial cross-correlation matrix and
+      group them into hierarchical spatial-pattern modules.
+    code_template: ''
+  - id: meringue.transcriptional_clustering_markers
+    path: templates/transcriptional_clustering_markers.py
+    task_tags: [clustering, differential-expression, marker-genes]
+    description: >-
+      Cluster cells in PC space, run one-versus-all differential expression,
+      and visualize the resulting communities in a supplied embedding.
+    code_template: ''
+  - id: meringue.spatially_informed_clustering
+    path: templates/spatially_informed_clustering.py
+    task_tags: [clustering, spatial-transcriptomics, graph]
+    description: >-
+      Compare transcriptional nearest neighbors with spatial shortest-path
+      edge weights and visualize the spatially informed communities.
+    code_template: ''
+  - id: meringue.spatial_cross_correlation_permutation
+    path: templates/spatial_cross_correlation_permutation.py
+    task_tags: [spatial-cross-correlation, permutation-test]
+    description: >-
+      Build a spatial graph and test whether two gene expression vectors have
+      significant spatial cross-correlation under random-label permutations.
+    code_template: ''
+  - id: meringue.inter_cell_type_spatial_cross_correlation
+    path: templates/inter_cell_type_spatial_cross_correlation.py
+    task_tags: [spatial-cross-correlation, cell-types, permutation-test]
+    description: >-
+      Restrict a spatial graph to cross-cell-type edges, compare SCC summaries,
+      run a permutation test, and plot gene A against neighboring gene B.
+    code_template: ''
+  - id: meringue.single_gene_moran_lisa
+    path: templates/single_gene_moran_lisa.py
+    task_tags: [morans-i, lisa, signed-lisa, visualization]
+    description: >-
+      Compute global Moran, local Moran, and signed local Moran statistics for
+      one gene, then render its signed-LISA spatial map without opening a GUI.
+    code_template: ''

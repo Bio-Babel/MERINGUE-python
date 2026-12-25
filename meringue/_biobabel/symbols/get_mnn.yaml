@@ -1,0 +1,49 @@
+id: meringue.get_mnn
+import_path: meringue.get_mnn
+kind: function
+signature: 'get_mnn( ct_a: Sequence[Any], ct_b: Sequence[Any], pos: pd.DataFrame, k: int ) -> pd.DataFrame'
+purpose: Find mutual spatial nearest neighbors between two cell groups.
+description: Find mutual spatial nearest neighbors between two cell groups and symmetrize every accepted pair. The
+  selected union must exactly cover pos, because the upstream final reorder cannot expand excluded positions.
+parameters:
+- name: ct_a
+  type: Sequence[Any]
+  required: true
+  default: null
+  description: sequence of cell identifiers First group, in the order used for R's mutual-neighbor loop.
+- name: ct_b
+  type: Sequence[Any]
+  required: true
+  default: null
+  description: sequence of cell identifiers Second group.  Unequal group sizes and arbitrary interleaving in ``pos``
+    are supported.
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Cell-by-coordinate matrix.
+- name: k
+  type: int
+  required: true
+  default: null
+  description: int Neighbors requested in each direction.  Unlike ``get_knn``, ``k=1`` works for multi-cell groups.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Symmetric integer pandas.DataFrame adjacency in full pos order.
+requires: []
+writes:
+- result.spatial_weights
+examples:
+- meringue.get_mnn(group_a, group_b, pos, k=2)
+failure_fixes:
+- when: ValueError reports subscript out of bounds after searching
+  suggest:
+  - make ct_a plus ct_b cover exactly pos.index
+  explanation: The algorithm builds the selected union before reordering by all positions.
+- when: ValueError reports a dimension mismatch for singleton groups
+  suggest:
+  - avoid the one-cell-per-group multidimensional case or use get_bnn
+  explanation: R’s singleton row-drop behavior is intentionally preserved.
+related:
+- meringue.get_knn
+- meringue.get_bnn
+- meringue.get_cross_layer_neighbors

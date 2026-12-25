@@ -1,0 +1,47 @@
+id: meringue.get_bnn
+import_path: meringue.get_bnn
+kind: function
+signature: 'get_bnn( cct: Sequence[Any], nct: Sequence[Any], pos: pd.DataFrame, k: int ) -> pd.DataFrame'
+purpose: Find k background neighbors for each cell of interest.
+description: Find k background neighbors for each cell of interest. Background cells construct the ANN tree, query
+  cells supply the rows, and the returned full-position adjacency has nonzero entries only in query rows.
+parameters:
+- name: cct
+  type: Sequence[Any]
+  required: true
+  default: null
+  description: sequence of cell identifiers Cells of interest; these are the query points.
+- name: nct
+  type: Sequence[Any]
+  required: true
+  default: null
+  description: sequence of cell identifiers Background cells; these construct the ANN tree.
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pandas.DataFrame Cell-by-coordinate matrix.
+- name: k
+  type: int
+  required: true
+  default: null
+  description: int Number of background neighbors.  ``k=1`` is supported.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Directed integer pandas.DataFrame adjacency in full pos order.
+requires: []
+writes:
+- result.spatial_weights
+examples:
+- meringue.get_bnn(group_a, group_b, pos, k=2)
+failure_fixes:
+- when: ValueError reports no points in query
+  suggest:
+  - provide at least one cell of interest
+  explanation: Empty query groups are rejected by ANN.
+- when: ValueError reports too many nearest neighbours
+  suggest:
+  - choose k <= number of background cells
+  explanation: The background ANN tree must contain the requested number of neighbors.
+related:
+- meringue.get_knn
+- meringue.get_mnn

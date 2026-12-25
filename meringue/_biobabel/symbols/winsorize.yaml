@@ -1,0 +1,37 @@
+id: meringue.winsorize
+import_path: meringue.winsorize
+kind: function
+signature: 'winsorize(x: VectorLike, qt: float = 0.05) -> VectorLike'
+purpose: Clip values outside R's type-7 quantiles to the nearest limit.
+description: Clip numeric values to R type-7 quantile limits. DataFrames and arrays are flattened only when computing
+  the two limits, and the result preserves the original shape and labels without mutating the input.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: Numeric Series, DataFrame, or array to clip.
+- name: qt
+  type: float
+  required: false
+  default: 0.05
+  description: Scalar tail probability in the closed interval [0, 0.5].
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: Same container type and shape as x, with tail values clipped to the selected quantiles.
+requires: []
+writes:
+- result.winsorized_values
+examples:
+- meringue.winsorize(values, qt=0.05)
+failure_fixes:
+- when: ValueError reports a bad quantile threshold
+  suggest:
+  - use a scalar qt in [0, 0.5]
+  explanation: The accepted tail probability includes both endpoints.
+- when: ValueError reports missing values
+  suggest:
+  - remove or impute NaNs before winsorizing
+  explanation: Quantiles use R na.rm=FALSE semantics and reject missing values.
+related:
+- meringue.group_sig_spatial_patterns
+- meringue.signed_lisa

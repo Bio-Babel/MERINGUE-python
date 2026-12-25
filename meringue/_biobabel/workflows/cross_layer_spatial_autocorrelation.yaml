@@ -1,0 +1,54 @@
+id: meringue.cross_layer_spatial_autocorrelation
+title: Cross-layer spatial-pattern analysis
+description: Build mutual neighbors between consecutive tissue sections and test genes on the combined graph, then
+  require local support across the cross-section neighborhood rather than analyzing each section independently.
+task_tags:
+- spatial-transcriptomics
+- cross-layer
+- morans-i
+- lisa
+when_to_use:
+- Use for consecutive sections with registered coordinate systems and unique cell identifiers.
+when_not_to_use:
+- Use spatial_autocorrelation for a single section or unrelated samples.
+inputs:
+- name: layers
+  kind: list[pandas.DataFrame]
+  description: Ordered position tables, one per tissue section.
+  requirements:
+  - at least two layers
+  - matching coordinate columns
+  - unique concatenated identifiers
+- name: expression
+  kind: pandas.DataFrame
+  description: Genes-by-cells expression covering every layer cell.
+  requirements:
+  - columns match concatenated layer identifiers
+steps:
+- symbol: meringue.get_cross_layer_neighbors
+  purpose: Connect only consecutive sections with mutual nearest neighbors.
+  args:
+    layers: $inputs.layers
+    k: 3
+- symbol: meringue.get_spatial_patterns
+  purpose: Compute global Moran statistics on the combined cross-layer graph.
+  args:
+    mat: $inputs.expression
+    weight: $steps.meringue.get_cross_layer_neighbors.output
+    verbose: false
+- symbol: meringue.filter_spatial_patterns
+  purpose: Require cross-section significance and local LISA support.
+  args:
+    mat: $inputs.expression
+    results: $steps.meringue.get_spatial_patterns.output
+    w: $steps.meringue.get_cross_layer_neighbors.output
+    alpha: 0.05
+    min_percent_cells: 0.0125
+    details: true
+    verbose: false
+templates:
+- meringue.cross_layer_spatial_autocorrelation
+outputs:
+- result.spatial_weights
+- result.spatial_patterns
+- result.filtered_spatial_patterns

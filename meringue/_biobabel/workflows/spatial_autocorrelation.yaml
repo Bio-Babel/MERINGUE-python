@@ -1,0 +1,70 @@
+id: meringue.spatial_autocorrelation
+title: Count QC, normalization, and spatial-pattern selection
+description: Filter low-quality genes and cells, normalize library depth, construct a Delaunay graph, and retain
+  genes with significant global Moran patterns that are also supported by local LISA evidence.
+task_tags:
+- spatial-transcriptomics
+- quality-control
+- morans-i
+- lisa
+when_to_use:
+- Use for one tissue section or one already-aligned spatial dataset.
+when_not_to_use:
+- Use cross_layer_spatial_autocorrelation for consecutive tissue sections.
+inputs:
+- name: counts
+  kind: pandas.DataFrame
+  description: Genes-by-cells raw counts with gene and cell identifiers.
+  requirements:
+  - numeric
+  - finite
+  - genes by cells
+- name: positions
+  kind: pandas.DataFrame
+  description: Cells-by-2D-or-3D coordinates using the same cell identifiers as count columns.
+  requirements:
+  - named cell index
+  - two or three coordinate columns
+steps:
+- symbol: meringue.clean_counts
+  purpose: Remove low-depth cells and low-support genes with strict thresholds.
+  args:
+    counts: $inputs.counts
+    plot: false
+- symbol: meringue.normalize_counts
+  purpose: Convert retained counts to CPM without a log transform.
+  args:
+    counts: $steps.meringue.clean_counts.output
+    log: false
+    verbose: false
+  notes:
+  - Restrict positions to the normalized matrix columns before graph construction.
+- symbol: meringue.get_spatial_neighbors
+  purpose: Build the spatial adjacency for retained cells.
+  args:
+    pos: $inputs.positions
+    verbose: false
+  notes:
+  - Pass positions.loc[normalized.columns], not the unfiltered position table.
+- symbol: meringue.get_spatial_patterns
+  purpose: Compute global Moran moments and BH-adjusted p-values per gene.
+  args:
+    mat: $steps.meringue.normalize_counts.output
+    weight: $steps.meringue.get_spatial_neighbors.output
+    verbose: false
+- symbol: meringue.filter_spatial_patterns
+  purpose: Retain significant patterns with a minimum local LISA-support fraction.
+  args:
+    mat: $steps.meringue.normalize_counts.output
+    results: $steps.meringue.get_spatial_patterns.output
+    w: $steps.meringue.get_spatial_neighbors.output
+    alpha: 0.05
+    min_percent_cells: 0.05
+    details: true
+    verbose: false
+templates:
+- meringue.spatial_autocorrelation
+outputs:
+- result.spatial_weights
+- result.spatial_patterns
+- result.filtered_spatial_patterns

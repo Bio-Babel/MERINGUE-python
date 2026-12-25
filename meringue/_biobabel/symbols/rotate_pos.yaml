@@ -1,0 +1,33 @@
+id: meringue.rotate_pos
+import_path: meringue.rotate_pos
+kind: function
+signature: 'rotate_pos(pos: pd.DataFrame, theta: float) -> pd.DataFrame'
+purpose: Rotate two-dimensional positions counterclockwise by radians.
+description: Rotate two-dimensional positions counterclockwise by an angle in radians. Row and column identifiers
+  are preserved and the input frame is not modified.
+parameters:
+- name: pos
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Exactly two coordinate columns with cell row names.
+- name: theta
+  type: float
+  required: true
+  default: null
+  description: float Rotation angle in radians.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.DataFrame of rotated coordinates with the original index and columns.
+requires: []
+writes:
+- result.rotated_positions
+examples:
+- meringue.rotate_pos(pos, theta=0.25)
+failure_fixes:
+- when: ValueError requires exactly two columns
+  suggest:
+  - select the two coordinate columns to rotate
+  explanation: 3D rotation is not implemented by this helper.
+related:
+- meringue.get_spatial_neighbors
+- meringue.plot_embedding

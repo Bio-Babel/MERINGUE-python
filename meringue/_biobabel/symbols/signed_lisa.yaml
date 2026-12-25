@@ -1,0 +1,43 @@
+id: meringue.signed_lisa
+import_path: meringue.signed_lisa
+kind: function
+signature: 'signed_lisa(x: VectorLike, weight: pd.DataFrame, alternative: Alternative = "greater") -> pd.Series'
+purpose: Multiply local Moran statistics by the sign of centered expression.
+description: Multiply local Moran statistics by the sign of centered expression. Scaling uses the sample standard
+  deviation (ddof=1); any missing aligned expression value makes the entire signed scale missing.
+parameters:
+- name: x
+  type: VectorLike
+  required: true
+  default: null
+  description: pd.Series | np.ndarray Named feature values.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square adjacency.
+- name: alternative
+  type: Alternative
+  required: false
+  default: greater
+  description: '{''two.sided'', ''less'', ''greater''} Alternative hypothesis for LISA p-values.'
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.Series of signed LISA values in adjacency row order.
+requires:
+- result.spatial_weights
+writes:
+- result.signed_lisa
+examples:
+- meringue.signed_lisa(gexp, weight)
+failure_fixes:
+- when: All signed values are NaN
+  suggest:
+  - check the aligned expression vector for missing values
+  explanation: A single NaN intentionally propagates through the sign-scaling step.
+- when: Signed values differ from a population-SD calculation
+  suggest:
+  - use sample standard deviation, ddof=1
+  explanation: The implementation follows R scale() rather than numpy’s default ddof=0.
+related:
+- meringue.lisa_test
+- meringue.signed_lisa_plot

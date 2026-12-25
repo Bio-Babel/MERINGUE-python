@@ -1,0 +1,36 @@
+id: meringue.spatial_cross_cor_matrix
+import_path: meringue.spatial_cross_cor_matrix
+kind: function
+signature: 'spatial_cross_cor_matrix(mat: MatrixLike, weight: pd.DataFrame) -> pd.DataFrame'
+purpose: Compute the native genes-by-genes spatial cross-correlation matrix.
+description: Compute every ordered gene pair’s spatial cross-correlation against one named cell graph. Expression
+  columns are aligned to adjacency row names before the native genes-by-genes kernel runs.
+parameters:
+- name: mat
+  type: MatrixLike
+  required: true
+  default: null
+  description: pd.DataFrame | np.ndarray Genes × cells matrix with cell column names.
+- name: weight
+  type: pd.DataFrame
+  required: true
+  default: null
+  description: pd.DataFrame Named square cells × cells weights.
+mutates: execution_class=pure_function; no in-place mutation of input data; returns_kind=new_object
+returns: pandas.DataFrame genes × genes with gene identifiers on both axes; the one-cell graph follows the upstream
+  unnamed degenerate-result path.
+requires:
+- result.spatial_weights
+writes:
+- result.spatial_cross_cor
+examples:
+- meringue.spatial_cross_cor_matrix(expression, weight)
+failure_fixes:
+- when: ValueError says feature and adjacency names do not agree
+  suggest:
+  - align expression columns to the named adjacency rows
+  explanation: Nonempty inputs require matching cell identifiers; unnamed RangeIndex columns are not accepted.
+related:
+- meringue.group_sig_spatial_patterns
+- meringue.spatial_cross_cor
+- meringue.get_spatial_neighbors
